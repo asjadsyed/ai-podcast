@@ -1,0 +1,2558 @@
+{
+  "createdAt": "2025-11-08T02:03:14.532Z",
+  "updatedAt": "2025-11-29T04:36:21.414Z",
+  "id": "ugdd0FSoSEirA4DJ",
+  "name": "World News",
+  "active": true,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -4448,
+        128
+      ],
+      "id": "cd4eddc9-1a2e-40be-b565-f8b0b094b8c1",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        -4000,
+        224
+      ],
+      "id": "3060505c-b0c3-42c4-8d24-a470067a25ca",
+      "name": "Google News World RSS Read1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "beac5055-f1b3-4662-8557-36dfe4b9e531",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "f8ba3e1c-59bd-436b-b110-b333909825ea",
+              "name": "link",
+              "value": "={{ $json.link }}",
+              "type": "string"
+            },
+            {
+              "id": "1cedc8f3-92bf-4cb4-9a92-43e520e8f675",
+              "name": "pubDate",
+              "value": "={{ $json.pubDate }}",
+              "type": "string"
+            },
+            {
+              "id": "62a65770-9698-4ca0-89ae-09ee6779dab5",
+              "name": "isoDate",
+              "value": "={{ $json.isoDate }}",
+              "type": "string"
+            },
+            {
+              "id": "914a84ae-4591-4e10-af82-19836ea7e1d6",
+              "name": "contentSnippet",
+              "value": "={{ $json.contentSnippet }}",
+              "type": "string"
+            },
+            {
+              "id": "586f2d1d-3fc5-473d-a096-506de641a9c7",
+              "name": "guid",
+              "value": "={{ $json.guid }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -3552,
+        224
+      ],
+      "id": "a9270bfb-994d-46ac-b19d-95fa190ca33a",
+      "name": "Remove Redundant Content field - Edit Fields"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "import uuid\nreturn {\"uuid\": f\"{uuid.uuid4()}\"}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2656,
+        224
+      ],
+      "id": "f4187b2d-9778-43c3-8729-9c16a39eefd8",
+      "name": "Generate Session ID - Code in Python"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6d34f33e-2b44-44b4-90d3-f206a611c3f4",
+              "name": "agent",
+              "value": "podcast_transcript_agent",
+              "type": "string"
+            },
+            {
+              "id": "f454944a-2268-47b6-9c35-0c62a00fe3ed",
+              "name": "user",
+              "value": "user",
+              "type": "string"
+            },
+            {
+              "id": "6b344552-a986-4560-a4de-054773490bd3",
+              "name": "uuid",
+              "value": "={{ $json.uuid }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -2432,
+        224
+      ],
+      "id": "2e4f14e0-be74-4b9a-a353-d7aac92161fd",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=http://adk:8000/apps/{{ $json.agent }}/users/{{ $json.user }}/sessions/{{ $json.uuid }}",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "visit_count",
+              "value": "1"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -2208,
+        224
+      ],
+      "id": "68811335-9d65-4a1d-801c-b3c570076513",
+      "name": "Create Session ID - HTTP Request"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://adk:8000/run",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{\n  JSON.stringify(\n    {\n      appName: \"podcast_transcript_agent\",\n      userId: \"user\",\n      sessionId: $json.id,\n      newMessage: {\n        role: \"user\",\n        parts: [\n          {\n            text: `A daily news podcast, Global Crossroads, covering world news, between Samuel Reid and Clara Ward covering these stories: \\n\\n${JSON.stringify($('Articles').item.json.articles)}\\n` }\n        ]\n      },\n      streaming: true,\n      stateDelta: null\n    }\n  )\n}}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1760,
+        128
+      ],
+      "id": "5eed8acd-63dd-4b74-b3d6-b51ed7c07968",
+      "name": "Create Podcast Transcript - HTTP Request",
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "keep": "lastItems"
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        -1312,
+        224
+      ],
+      "id": "811b83d6-06c0-4c30-8389-a1f622932fe9",
+      "name": "Select Podcast Transcript Writer Agent Output - Limit"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "39f87573-ee01-4ef7-b9f6-de67de3e6349",
+              "name": "podcast_episode_transcript",
+              "value": "={{ $json.actions.stateDelta.podcast_episode_transcript }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1088,
+        224
+      ],
+      "id": "f8296bb0-48fa-4d30-baeb-ba791a4091a5",
+      "name": "Select Transcript - Edit Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "259513e8-65e4-4c5a-98de-7911cdfcd92a",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "29e08d2c-50bb-4c12-9245-bb437cbc0bc2",
+              "name": "pubDate",
+              "value": "={{ $json.pubDate }}",
+              "type": "string"
+            },
+            {
+              "id": "11254ea5-f99f-46ca-8afb-832db2fda6e8",
+              "name": "isoDate",
+              "value": "={{ $json.isoDate }}",
+              "type": "string"
+            },
+            {
+              "id": "93d30844-561b-4023-b162-bd7c5a44cdf2",
+              "name": "contentSnippet",
+              "value": "={{ $json.contentSnippet }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -3328,
+        224
+      ],
+      "id": "d88d3672-4463-4c60-8646-f5bde56e5ad9",
+      "name": "Cleaned Articles - Edit Fields"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -2880,
+        224
+      ],
+      "id": "92c26647-7da4-47f8-9e29-f615061662ef",
+      "name": "Articles"
+    },
+    {
+      "parameters": {
+        "errorMessage": "Expected audio to be: \"audio/L16;codec=pcm;rate=24000\""
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1152,
+        1280
+      ],
+      "id": "17b1eb8e-4244-4499-9ff4-c58f42fa8af5",
+      "name": "Expect audio/L16;codec=pcm;rate=24000 - Stop and Error"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0fbd4554-3d2f-4a16-b26b-a96d5165384a",
+              "leftValue": "={{ $json.candidates[0].content.parts[0].inlineData.mimeType }}",
+              "rightValue": "audio/L16;codec=pcm;rate=24000",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        928,
+        1040
+      ],
+      "id": "c6551c7c-b7e1-4ad0-b13b-90577f1cb350",
+      "name": "Expect audio/L16;codec=pcm;rate=24000 - If"
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "candidates[0].content.parts[0].inlineData.data",
+        "binaryPropertyName": "out.pcm",
+        "options": {
+          "mimeType": ""
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        -3840,
+        2480
+      ],
+      "id": "ccc1ce85-5c32-4dcd-85b0-c93c0c892cb6",
+      "name": "PCM - Convert to File"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -4448,
+        320
+      ],
+      "id": "a260f442-279c-4914-a727-b0f2617ac887",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "# Code node (Python). Mode: Run once for ALL items.\n# Input: HTTP Request JSON with base64 at:\n#   item[\"json\"][\"candidates\"][0][\"content\"][\"parts\"][0][\"inlineData\"][\"data\"]\n# Output: binary item named \"audio\" containing a WAV file.\n\nimport base64, io, re, wave\n\ndef pcm_b64_to_wav_bytes(b64_pcm: str, rate: int = 24000, channels: int = 1, sample_width: int = 2) -> bytes:\n    pcm = base64.b64decode(b64_pcm)\n    buf = io.BytesIO()\n    with wave.open(buf, \"wb\") as wf:\n        wf.setnchannels(channels)\n        wf.setsampwidth(sample_width)  # 16-bit PCM ⇒ 2 bytes\n        wf.setframerate(rate)          # Gemini TTS outputs 24 kHz by default\n        wf.writeframes(pcm)\n    return buf.getvalue()\n\nout = []\nfor item in _input.all():\n    part = item[\"json\"][\"candidates\"][0][\"content\"][\"parts\"][0][\"inlineData\"]\n    b64 = part[\"data\"]\n    mime = part.get(\"mimeType\", \"\")\n    # e.g. \"audio/pcm;rate=24000\"\n    m = re.search(r\"rate=(\\d+)\", mime)\n    rate = int(m.group(1)) if m else 24000\n\n    wav_bytes = pcm_b64_to_wav_bytes(b64, rate=rate)\n    wav_b64 = base64.b64encode(wav_bytes).decode()\n\n    out.append({\n        \"json\": {},\n        \"binary\": {\n            \"chapter\": {\n                \"data\": wav_b64,\n                \"fileName\": \"chapter.wav\",\n                \"mimeType\": \"audio/wav\",\n            }\n        }\n    })\n\nreturn out\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1152,
+        1088
+      ],
+      "id": "d89f7e68-6555-4405-ab1d-c21466cc41b4",
+      "name": "PCM to WAV - Code in Python",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "import json\n\nres = []\n\nfor item in _input.all():\n  \n  transcript = item.json.podcast_episode_transcript\n  transcript_dict = json.loads(transcript)\n  # print(transcript_dict)\n  speakers = transcript_dict[\"speakers\"]\n  speaker_id_to_name = {}\n  for speaker in speakers:\n    speaker_id_to_name[speaker[\"speaker_id\"]] = speaker[\"name\"]\n  # print(transcript)\n  # print(transcript_dict[\"metadata\"][\"episode_title\"])\n  dialogues = []\n  formatted_segments = []\n  segments = transcript_dict[\"segments\"]\n  for segment in segments:\n    # print(segment)\n    speaker_dialogues = segment[\"speaker_dialogues\"]\n    # print(speaker_dialogues)\n    segment_dialogues = []\n    for speaker_dialogue in speaker_dialogues:\n      # print(speaker_dialogue)\n      speaker_id = speaker_dialogue[\"speaker_id\"]\n      name = speaker_id_to_name[speaker_id]\n      text = speaker_dialogue[\"text\"]\n      dialogue = f\"{name}: {text}\"\n      dialogues.append(dialogue)\n      segment_dialogues.append(dialogue)\n\n    formatted_segments.append({\n      # \"title\": segment[\"title\"],\n      \"segment_title\": segment[\"segment_title\"],\n      \"segment_dialogues\": segment_dialogues,\n      \"start_time\": segment[\"start_time\"],\n      \"end_time\": segment[\"end_time\"],\n    })\n\n  metadata = transcript_dict[\"metadata\"]\n  episode_title = metadata[\"episode_title\"]\n  summary = metadata[\"summary\"]\n  res.append({\n    \"dialogues\": dialogues,\n    \"episode_title\": episode_title,\n    \"summary\": summary,\n    \"segments\": formatted_segments\n  })\n  \nreturn res\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -864,
+        224
+      ],
+      "id": "79bde8cc-645c-4c97-8949-de37a385b9d1",
+      "name": "Extract data from JSON - Code in Python"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.spreaker.com/v2/shows/{{ $('Config').item.json.SHOW_ID }}/episodes",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "title",
+              "value": "={{ $json.episode_title }}"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "media_file",
+              "inputDataFieldName": "audio"
+            },
+            {
+              "name": "description",
+              "value": "={{ $json.summary }}"
+            },
+            {
+              "name": "chapters",
+              "value": "="
+            },
+            {
+              "name": "ai_generated",
+              "value": "true"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -3392,
+        2656
+      ],
+      "id": "74bcb033-0a27-4e79-a3e3-99428e1fef5f",
+      "name": "Publish to Spreaker - HTTP Request",
+      "credentials": {
+        "oAuth2Api": {
+          "id": "wOzqr87DZPKk1LU1",
+          "name": "Spreaker OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -640,
+        224
+      ],
+      "id": "c6b90712-4697-4bdc-8794-9bc74ef50414",
+      "name": "Transcript"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "# Loop over input items and add a new field called 'myNewField' to the JSON of each one\nimport json\nfor item in _input.all():\n  spreaker_chapters = []\n  for segment in item.json.segments:\n    spreaker_chapters.append(\n      {\n        \"starts_at\": f\"{segment.start_time * 1000}\",\n        \"title\": segment.segment_title\n      }\n    )\n  item.json[\"spreaker_chapters\"] = json.dumps(spreaker_chapters)\nreturn _input.all()"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -3840,
+        2656
+      ],
+      "id": "37d86b64-825f-4523-acb5-2dbfe80039c5",
+      "name": "Prepare Segments for Spreaker - Code in Python"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -3616,
+        2656
+      ],
+      "id": "bddf2c13-4a24-4ece-8fbb-26e6db0b58b7",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        -3392,
+        2896
+      ],
+      "id": "e81c2913-2473-46a1-a0a4-4fcce427629b",
+      "name": "Google News World RSS Read"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "beac5055-f1b3-4662-8557-36dfe4b9e531",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "f8ba3e1c-59bd-436b-b110-b333909825ea",
+              "name": "link",
+              "value": "={{ $json.link }}",
+              "type": "string"
+            },
+            {
+              "id": "1cedc8f3-92bf-4cb4-9a92-43e520e8f675",
+              "name": "pubDate",
+              "value": "={{ $json.pubDate }}",
+              "type": "string"
+            },
+            {
+              "id": "62a65770-9698-4ca0-89ae-09ee6779dab5",
+              "name": "isoDate",
+              "value": "={{ $json.isoDate }}",
+              "type": "string"
+            },
+            {
+              "id": "914a84ae-4591-4e10-af82-19836ea7e1d6",
+              "name": "contentSnippet",
+              "value": "={{ $json.contentSnippet }}",
+              "type": "string"
+            },
+            {
+              "id": "586f2d1d-3fc5-473d-a096-506de641a9c7",
+              "name": "guid",
+              "value": "={{ $json.guid }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -2944,
+        2896
+      ],
+      "id": "d28567ed-d1ea-44ec-952d-c0daf9690662",
+      "name": "Remove Redundant Content field - Edit Fields1"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "articles",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        -2496,
+        2896
+      ],
+      "id": "9a1eb067-4601-4875-9854-78c2631027f3",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "import uuid\nreturn {\"uuid\": f\"{uuid.uuid4()}\"}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2048,
+        2896
+      ],
+      "id": "97266ce4-c7e1-4132-9b4e-1ee26e03178b",
+      "name": "Generate Session ID - Code in Python1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6d34f33e-2b44-44b4-90d3-f206a611c3f4",
+              "name": "agent",
+              "value": "podcast_transcript_agent",
+              "type": "string"
+            },
+            {
+              "id": "f454944a-2268-47b6-9c35-0c62a00fe3ed",
+              "name": "user",
+              "value": "user",
+              "type": "string"
+            },
+            {
+              "id": "6b344552-a986-4560-a4de-054773490bd3",
+              "name": "uuid",
+              "value": "={{ $json.uuid }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1824,
+        2896
+      ],
+      "id": "bfa80985-8e87-4ab5-b2fd-6e740f4ff1af",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=http://adk:8000/apps/{{ $json.agent }}/users/{{ $json.user }}/sessions/{{ $json.uuid }}",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "visit_count",
+              "value": "1"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1600,
+        2896
+      ],
+      "id": "d5e56253-85e3-4568-8029-a0a735d87a93",
+      "name": "Create Session ID - HTTP Request1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://adk:8000/run",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{\n  JSON.stringify(\n    {\n      appName: \"podcast_transcript_agent\",\n      userId: \"user\",\n      sessionId: $json.id,\n      newMessage: {\n        role: \"user\",\n        parts: [\n          {\n            text: `A daily news podcast, Global Crossroads, covering world news, between Samuel Reid and Clara Ward covering these stories: \\n\\n${JSON.stringify($('Articles1').item.json.articles)}\\n` }\n        ]\n      },\n      streaming: true,\n      stateDelta: null\n    }\n  )\n}}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1376,
+        2896
+      ],
+      "id": "be4b4517-f7f1-4a83-b554-49754c3c01c9",
+      "name": "Create Podcast Transcript - HTTP Request1",
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "keep": "lastItems"
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        -1152,
+        2896
+      ],
+      "id": "2d8aaab0-c552-4a1f-80b9-5c9fb1047480",
+      "name": "Select Podcast Transcript Writer Agent Output - Limit1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "39f87573-ee01-4ef7-b9f6-de67de3e6349",
+              "name": "podcast_episode_transcript",
+              "value": "={{ $json.actions.stateDelta.podcast_episode_transcript }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -928,
+        2896
+      ],
+      "id": "bf607ce6-45f7-4e04-b881-6e805a92c1f7",
+      "name": "Select Transcript - Edit Fields1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "259513e8-65e4-4c5a-98de-7911cdfcd92a",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            },
+            {
+              "id": "29e08d2c-50bb-4c12-9245-bb437cbc0bc2",
+              "name": "pubDate",
+              "value": "={{ $json.pubDate }}",
+              "type": "string"
+            },
+            {
+              "id": "11254ea5-f99f-46ca-8afb-832db2fda6e8",
+              "name": "isoDate",
+              "value": "={{ $json.isoDate }}",
+              "type": "string"
+            },
+            {
+              "id": "93d30844-561b-4023-b162-bd7c5a44cdf2",
+              "name": "contentSnippet",
+              "value": "={{ $json.contentSnippet }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -2720,
+        2896
+      ],
+      "id": "fa953dec-9573-4b58-aa8a-52b6d0a97ac3",
+      "name": "Cleaned Articles - Edit Fields1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -2272,
+        2896
+      ],
+      "id": "784eb5af-2ec9-476c-af57-bcee7823866b",
+      "name": "Articles1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googlePalmApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"contents\": [{\n    \"parts\":[{\n      \"text\": {{ $json.transcript_prompt_json }}\n    }]\n  }],\n  \"generationConfig\": {\n    \"responseModalities\": [\"AUDIO\"],\n    \"speechConfig\": {\n      \"multiSpeakerVoiceConfig\": {\n        \"speakerVoiceConfigs\": [{\n            \"speaker\": \"Samuel Reid\",\n            \"voiceConfig\": {\n              \"prebuiltVoiceConfig\": {\n                \"voiceName\": \"Algenib\"\n              }\n            }\n          }, {\n            \"speaker\": \"Clara Ward\",\n            \"voiceConfig\": {\n              \"prebuiltVoiceConfig\": {\n                \"voiceName\": \"Erinome\"\n              }\n            }\n          }]\n      }\n    }\n  },\n  \"model\": \"gemini-2.5-flash-preview-tts\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -32,
+        2992
+      ],
+      "id": "a637cddd-7fb0-4352-b8fc-02561f04489a",
+      "name": "HTTP Request1",
+      "notesInFlow": false,
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Epswx1Tbh6kFXRgj",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "errorMessage": "Expected audio to be: \"audio/L16;codec=pcm;rate=24000\""
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        416,
+        3088
+      ],
+      "id": "441c7e93-2dbc-45a2-959c-0d93144b6368",
+      "name": "Expect audio/L16;codec=pcm;rate=24000 - Stop and Error1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0fbd4554-3d2f-4a16-b26b-a96d5165384a",
+              "leftValue": "={{ $json.candidates[0].content.parts[0].inlineData.mimeType }}",
+              "rightValue": "audio/L16;codec=pcm;rate=24000",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        192,
+        2992
+      ],
+      "id": "c4863af3-0dd0-4736-9f91-1b73bedd5b74",
+      "name": "Expect audio/L16;codec=pcm;rate=24000 - If1"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "# _input.first().json.dialogues\n# dialogues_json = \"\\n\".join(item.json.dialogues for item in _input.all())\nimport json\nres = []\n\nfor item in _input.all():\n  dialogues_json = \"\\n\".join(item.json.dialogues)\n  # print(dialogues_json)\n  transcript_prompt = \"Please read aloud the following in a daily morning news style:\\n\" + dialogues_json\n  transcript_prompt_json = json.dumps(transcript_prompt)#.replace(\"\\n\", \"\\\\n\")\n  # print(transcript_prompt_json)\n  \n  res.append({\"transcript_prompt\": transcript_prompt, \"transcript_prompt_json\": transcript_prompt_json})\n\nreturn res"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -256,
+        2992
+      ],
+      "id": "acc8ffe0-d1e7-4e0a-b6f9-643ee4804f0e",
+      "name": "JSON Transcript Prompt - Code in Python1"
+    },
+    {
+      "parameters": {
+        "maxItems": 60
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        -3168,
+        2896
+      ],
+      "id": "deb1f6f5-5167-4e1f-a50b-e4f4dd82dbc6",
+      "name": "Limit dataset for testing - Limit1"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -3840,
+        2896
+      ],
+      "id": "1502b7ac-deeb-4463-9afd-30cb2d3854e5",
+      "name": "Schedule Trigger1",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "# Code node (Python). Mode: Run once for ALL items.\n# Input: HTTP Request JSON with base64 at:\n#   item[\"json\"][\"candidates\"][0][\"content\"][\"parts\"][0][\"inlineData\"][\"data\"]\n# Output: binary item named \"audio\" containing a WAV file.\n\nimport base64, io, re, wave\n\ndef pcm_b64_to_wav_bytes(b64_pcm: str, rate: int = 24000, channels: int = 1, sample_width: int = 2) -> bytes:\n    pcm = base64.b64decode(b64_pcm)\n    buf = io.BytesIO()\n    with wave.open(buf, \"wb\") as wf:\n        wf.setnchannels(channels)\n        wf.setsampwidth(sample_width)  # 16-bit PCM ⇒ 2 bytes\n        wf.setframerate(rate)          # Gemini TTS outputs 24 kHz by default\n        wf.writeframes(pcm)\n    return buf.getvalue()\n\nout = []\nfor item in _input.all():\n    part = item[\"json\"][\"candidates\"][0][\"content\"][\"parts\"][0][\"inlineData\"]\n    b64 = part[\"data\"]\n    mime = part.get(\"mimeType\", \"\")\n    # e.g. \"audio/pcm;rate=24000\"\n    m = re.search(r\"rate=(\\d+)\", mime)\n    rate = int(m.group(1)) if m else 24000\n\n    wav_bytes = pcm_b64_to_wav_bytes(b64, rate=rate)\n    wav_b64 = base64.b64encode(wav_bytes).decode()\n\n    out.append({\n        \"json\": {},\n        \"binary\": {\n            \"audio\": {\n                \"data\": wav_b64,\n                \"fileName\": \"out.wav\",\n                \"mimeType\": \"audio/wav\",\n            }\n        }\n    })\n\nreturn out\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        416,
+        2896
+      ],
+      "id": "9578757d-cc98-4b59-a158-b92223d2bb7c",
+      "name": "PCM to WAV - Code in Python1",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "import json\n\nres = []\n\nfor item in _input.all():\n  \n  transcript = item.json.podcast_episode_transcript\n  transcript_dict = json.loads(transcript)\n  # print(transcript_dict)\n  speakers = transcript_dict[\"speakers\"]\n  speaker_id_to_name = {}\n  for speaker in speakers:\n    speaker_id_to_name[speaker[\"speaker_id\"]] = speaker[\"name\"]\n  # print(transcript)\n  # print(transcript_dict[\"metadata\"][\"episode_title\"])\n  dialogues = []\n  formatted_segments = []\n  segments = transcript_dict[\"segments\"]\n  for segment in segments:\n    print(segment)\n    speaker_dialogues = segment[\"speaker_dialogues\"]\n    # print(speaker_dialogues)\n    for speaker_dialogue in speaker_dialogues:\n      # print(speaker_dialogue)\n      speaker_id = speaker_dialogue[\"speaker_id\"]\n      name = speaker_id_to_name[speaker_id]\n      text = speaker_dialogue[\"text\"]\n      dialogue = f\"{name}: {text}\"      \n      dialogues.append(dialogue)\n\n    formatted_segments.append({\n      # \"title\": segment[\"title\"],\n      \"segment_title\": segment[\"segment_title\"],\n      \"start_time\": segment[\"start_time\"],\n      \"end_time\": segment[\"end_time\"],\n    })\n\n  metadata = transcript_dict[\"metadata\"]\n  episode_title = metadata[\"episode_title\"]\n  summary = metadata[\"summary\"]\n  res.append({\n    \"dialogues\": dialogues,\n    \"episode_title\": episode_title,\n    \"summary\": summary,\n    \"segments\": formatted_segments\n  })\n  \nreturn res\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -704,
+        2896
+      ],
+      "id": "6f1094ab-3d5f-484e-850a-af9d185864ce",
+      "name": "Extract data from JSON - Code in Python1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2258d2b3-c502-4473-b288-6b906ebf7bb8",
+              "name": "AUTHOR_ID",
+              "value": "18790381",
+              "type": "string"
+            },
+            {
+              "id": "ad6009c2-b23b-4814-b751-15dbad19ed88",
+              "name": "SHOW_ID",
+              "value": "6799117",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -3616,
+        2896
+      ],
+      "id": "5f302a8b-9ac3-4f85-94c6-1f1909a19d56",
+      "name": "Constants1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.spreaker.com/v2/shows/{{ $('Constants1').item.json.SHOW_ID }}/episodes",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "title",
+              "value": "={{ $json.episode_title }}"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "media_file",
+              "inputDataFieldName": "audio"
+            },
+            {
+              "name": "description",
+              "value": "={{ $json.summary }}"
+            },
+            {
+              "name": "chapters",
+              "value": "="
+            },
+            {
+              "name": "ai_generated",
+              "value": "true"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        864,
+        2800
+      ],
+      "id": "d91066fe-b336-4482-92ba-158fc5c7942e",
+      "name": "Publish to Spreaker - HTTP Request1",
+      "credentials": {
+        "oAuth2Api": {
+          "id": "wOzqr87DZPKk1LU1",
+          "name": "Spreaker OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        2896
+      ],
+      "id": "5d3dec04-2ea2-4b5f-9c17-5e44d2fb79dd",
+      "name": "Transcript1"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "# Loop over input items and add a new field called 'myNewField' to the JSON of each one\nimport json\nfor item in _input.all():\n  spreaker_chapters = []\n  for segment in item.json.segments:\n    spreaker_chapters.append(\n      {\n        \"starts_at\": f\"{segment.start_time * 1000}\",\n        \"title\": segment.segment_title\n      }\n    )\n  item.json[\"spreaker_chapters\"] = json.dumps(spreaker_chapters)\nreturn _input.all()"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        416,
+        2704
+      ],
+      "id": "b60027b8-e62c-4521-8b37-4436a56f6c75",
+      "name": "Prepare Segments for Spreaker - Code in Python1"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        640,
+        2800
+      ],
+      "id": "d21840f2-47de-4e0b-b263-5e4b7958e70e",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "amount": 60
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        704,
+        1040
+      ],
+      "id": "34b17b28-6815-493a-8fb1-88b796bd1689",
+      "name": "Wait",
+      "webhookId": "94bceea8-21f3-4f77-a01b-41b34b8b2b73"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        256,
+        1136
+      ],
+      "id": "cb6c5a82-6b40-41c0-8965-fbb6b58d6b15",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "import base64\nimport io\nimport wave\nimport json\n\nfor item in _input.all():\n    b64 = item.binary[\"chapter\"][\"data\"]\n    wav_bytes = base64.b64decode(b64)\n    with wave.open(io.BytesIO(wav_bytes), \"rb\") as wf:\n        frames = wf.getnframes()\n        rate = wf.getframerate()\n        duration_ms = int(frames * 1000 / rate)\n    item.json.duration_ms = duration_ms\nreturn _input.all()\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1152,
+        64
+      ],
+      "id": "2c0d85e6-9abc-467a-8ee8-85b90de2b5f4",
+      "name": "Get durations - Code in Python"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "offset_ms = 0\nfor item in _input.all():\n  item.json.offset_ms = offset_ms\n  offset_ms += item.json.duration_ms\n  print(divmod(item.json.offset_ms // 1000, 60))\n# Spreaker doesn't like offset 0ms for first chapter, use 1ms\n_input.first().json.offset_ms += 1\nreturn _input.all()\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1376,
+        64
+      ],
+      "id": "df09293a-3a95-4854-84f9-634ced234c32",
+      "name": "Get offsets - Code in Python"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "import base64, io, wave\n\nframes = []\nchapters = []\nparams = None\n\nfor idx, item in enumerate(items):\n    # binary.chapter contains the WAV from each HTTP node\n    data = base64.b64decode(item.binary[\"chapter\"][\"data\"])\n\n    with wave.open(io.BytesIO(data), \"rb\") as wf:\n        if params is None:\n            params = wf.getparams()\n\n        nframes = wf.getnframes()\n        # rate = wf.getframerate()\n        # duration_ms = int(nframes * 1000 / rate)\n\n        frames.append(wf.readframes(nframes))\n        chapters.append({\n          # \"index\": idx,\n          \"segment_title\": item.json.segment_title,\n          \"duration_ms\": item.json.duration_ms,\n          \"offset_ms\": item.json.offset_ms,\n        })\n\n# build combined wav\nbuf = io.BytesIO()\nwith wave.open(buf, \"wb\") as out:\n    out.setparams(params)\n    for f in frames:\n        out.writeframes(f)\n\ncombined_bytes = buf.getvalue()\ncombined_b64 = base64.b64encode(combined_bytes).decode(\"ascii\")\n\nwith wave.open(io.BytesIO(combined_bytes), \"rb\") as wf:\n    total_duration_ms = int(wf.getnframes() * 1000 / wf.getframerate())\n\nreturn [{\n    \"json\": {\n        \"chapters\": chapters,\n        \"combined_duration_ms\": total_duration_ms,\n    },\n    \"binary\": {\n        \"podcast\": {\n            \"data\": combined_b64,\n            \"mimeType\": \"audio/wav\",\n            \"fileExtension\": \"wav\",\n            \"fileName\": \"podcast.wav\",\n        }\n    },\n    \"pairedItem\": [{\"item\": 0}]\n}]\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1600,
+        64
+      ],
+      "id": "8eddaccf-6618-4cef-89d2-742c28ada3e7",
+      "name": "Merge WAVs"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "# Loop over input items and add a new field called 'myNewField' to the JSON of each one\nimport json\nfor item in _input.all():\n  spreaker_chapters = []\n  for chapter in item.json.chapters:\n    spreaker_chapters.append(\n      {\n        \"starts_at\": f\"{chapter.offset_ms}\",\n        \"title\": chapter.segment_title\n      }\n    )\n  item.json[\"spreaker_chapters\"] = json.dumps(spreaker_chapters)\nreturn _input.all()"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1824,
+        64
+      ],
+      "id": "dfa9c201-3597-4d61-a074-bcb5b5e1c50d",
+      "name": "Spreaker Chapters - Code in Python"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.spreaker.com/v2/shows/{{ $('Config').item.json.SHOW_ID }}/episodes",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "title",
+              "value": "={{ $('Transcript').item.json.episode_title }}"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "media_file",
+              "inputDataFieldName": "podcast"
+            },
+            {
+              "name": "description",
+              "value": "={{ $('Transcript').item.json.summary }}"
+            },
+            {
+              "name": "chapters",
+              "value": "={{ $json.spreaker_chapters }}"
+            },
+            {
+              "name": "ai_generated",
+              "value": "true"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2048,
+        64
+      ],
+      "id": "fb3c7b63-5a05-4f54-bd5d-de8ee8662ca6",
+      "name": "Publish to Spreaker - HTTP Request2",
+      "credentials": {
+        "oAuth2Api": {
+          "id": "wOzqr87DZPKk1LU1",
+          "name": "Spreaker OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        704,
+        64
+      ],
+      "id": "3f471101-c070-4c7a-b61d-2d63935a4667",
+      "name": "Merge2"
+    },
+    {
+      "parameters": {
+        "url": "http://192.168.1.51:8080/chapter2.wav",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "chapter"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        32,
+        -16
+      ],
+      "id": "7a529020-2164-47da-8b32-09e0ba0c4364",
+      "name": "HTTP Request2"
+    },
+    {
+      "parameters": {
+        "url": "http://192.168.1.51:8080/chapter3.wav",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "chapter"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        32,
+        176
+      ],
+      "id": "c4047458-8237-4d45-9d30-fe42d2d2a9e4",
+      "name": "HTTP Request3"
+    },
+    {
+      "parameters": {
+        "url": "http://192.168.1.51:8080/chapter4.wav",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "chapter"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        32,
+        368
+      ],
+      "id": "8a3a0d41-b061-4a24-955c-d73fef0a867c",
+      "name": "HTTP Request4"
+    },
+    {
+      "parameters": {
+        "url": "http://192.168.1.51:8080/chapter5.wav",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "chapter"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        32,
+        560
+      ],
+      "id": "a1434fa7-8f53-4dd9-abe0-4d2ec467ca3c",
+      "name": "HTTP Request5"
+    },
+    {
+      "parameters": {
+        "url": "http://192.168.1.51:8080/chapter6.wav",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "chapter"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        32,
+        752
+      ],
+      "id": "4e8bf108-b525-4681-b059-319192ff06a7",
+      "name": "HTTP Request6"
+    },
+    {
+      "parameters": {
+        "url": "http://192.168.1.51:8080/chapter7.wav",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "chapter"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        32,
+        944
+      ],
+      "id": "24189d62-5212-4bd4-8448-741179eeb586",
+      "name": "HTTP Request7"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -192,
+        368
+      ],
+      "id": "44861fd1-f30f-4868-984f-b197ce971f7a",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "url": "http://192.168.1.51:8080/chapter1.wav",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "chapter"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        32,
+        -208
+      ],
+      "id": "3b7a9f74-9a86-4193-98c9-a237b281f410",
+      "name": "HTTP Request8"
+    },
+    {
+      "parameters": {
+        "numberInputs": 7
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        256,
+        288
+      ],
+      "id": "6b008bec-dbff-4f3e-9eb3-34fae7029326",
+      "name": "Merge3"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0a0e2f75-d276-4357-94ac-a4a42319f5ff",
+              "leftValue": "={{ $('Config').item.json.MOCK_LLMS }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -416,
+        624
+      ],
+      "id": "27a291c6-69c1-4ddf-a12e-e5a83d085899",
+      "name": "Mock TTS LLM"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        496,
+        368
+      ],
+      "id": "112c89a6-2601-4b88-90a2-b90bd53f6b15",
+      "name": "Gather WAVs"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0a0e2f75-d276-4357-94ac-a4a42319f5ff",
+              "leftValue": "={{ $('Config').item.json.MOCK_LLMS }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -1984,
+        224
+      ],
+      "id": "b1c7d651-35c0-4ba8-bacf-4c3bf4140e89",
+      "name": "Mock Transcript LLM"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://adk:8000/run",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{\n  JSON.stringify(\n    {\n      appName: \"podcast_transcript_agent\",\n      userId: \"user\",\n      sessionId: $json.id,\n      newMessage: {\n        role: \"user\",\n        parts: [\n          {\n            text: `You are writing a daily news podcast for a show called Global Crossroads, by Early Edition Report. The host is Samuel Reid and expert is Clara Ward.\\n\\nRequirements:\\n* Use plain, natural spoken English, like a calm public radio host\\n* The final episode's \"summary\" field must be easy to scan - use \"\\\\n\\\\n\" for two line breaks so the episode description is not a single block of text.\\n* Don't repeat the podcast's title in the episode's title. A good episode title is straight to the point and clearly states what the episode is about. Avoid title/subtitle separators in the episode title.\\n* Length-wise, the podcast should be five minutes.\\n* All content (Title, Summary, Segment titles, and Speaker dialogues) must be factual, concrete (related to the news story), and non-dramatic - do not sensationalize.\\n* Make sure that the conversations in introduction and conclusion are concrete, not hand-wavy and abstract - especially ensure the expert's final thoughts are not about \"interconnectedness\".\\n* In the introduction and conclusion, Samuel and Clara must explicitly refer to specific stories from today's articles by naming the relevant countries, people, organizations, regions, conflicts, elections, policies, or events, rather than speaking only in general terms about world events.* Clara's final comment in the conclusion must give a concrete factual observation or implication about one named story (or a clearly related cluster of stories) from today, rather than a high-level reflection on global affairs as a whole.\\n* Episode title and all non-intro/non-conclusion segment titles must include at least one concrete named actor or event from the articles (country, city, leader, organization, conflict, election, court case, policy, etc.) and indicate what is happening.\\n* Do not use broad thematic or catch-all labels; each non-intro/non-conclusion segment title must correspond to one specific story or a small cluster of clearly related stories from the articles.\\n* Weave this exact AI disclosure naturally into the hosts's self-introduction, which will be past the episode hook: \"[...], and this episode is written and narrated with the help of AI.\"\\n* Cover as many stories as possible, they are sorted by importande and relevance.\\n\\n---\\n\\nToday you are covering these stories: \\n${JSON.stringify($('Articles').item.json.articles)}\\n` }\n        ]\n      },\n      streaming: true,\n      stateDelta: null\n    }\n  )\n}}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -1760,
+        320
+      ],
+      "id": "576c46c7-7687-40c8-b28a-bd8f053f5245",
+      "name": "Create Podcast Transcript - HTTP Request2",
+      "retryOnFail": true
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -1536,
+        224
+      ],
+      "id": "5ed93415-76b2-406f-b32f-ee53a2cf8311",
+      "name": "Gather Transcript"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2258d2b3-c502-4473-b288-6b906ebf7bb8",
+              "name": "AUTHOR_ID",
+              "value": "18790381",
+              "type": "string"
+            },
+            {
+              "id": "ad6009c2-b23b-4814-b751-15dbad19ed88",
+              "name": "SHOW_ID",
+              "value": "6799117",
+              "type": "string"
+            },
+            {
+              "id": "940cedc0-a947-41c7-9d41-3af1062faf0f",
+              "name": "MOCK_LLMS",
+              "value": false,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -4224,
+        224
+      ],
+      "id": "82945564-d260-4fec-905f-c7fa3c6a40f6",
+      "name": "Config"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "# _input.first().json.dialogues\n# dialogues_json = \"\\n\".join(item.json.dialogues for item in _input.all())\nimport json\nres = []\n\nfor item in _input.all():\n  \n  segment_title = item.json.segment.segment_title\n  \n  dialogues_json = \"\\n\".join(item.json.dialogues)\n  # print(dialogues_json)\n  transcript_prompt = \"Please read aloud the following in a daily morning news style:\\n\" + dialogues_json\n  transcript_prompt_json = json.dumps(transcript_prompt)\n  \n  # res.append({\"transcript_prompt\": transcript_prompt, \"transcript_prompt_json\": transcript_prompt_json})\n  segment_json = \"\\n\".join(item.json.segment.segment_dialogues)\n  segment_transcript = \"Please read aloud the following in a daily morning news style:\\n\" + segment_json\n  segment_transcript_json = json.dumps(segment_transcript)\n  res.append({\n    \"transcript_prompt\": segment_transcript,\n    \"transcript_prompt_json\": segment_transcript_json,\n    \"segment_title\": segment_title,\n  })\n\n\nreturn res"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        32,
+        1136
+      ],
+      "id": "f47276c1-b3c5-4bd2-8749-9041e8a4e1b2",
+      "name": "JSON Transcript Prompt - Code in Python"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "segments",
+        "include": "allOtherFields",
+        "options": {
+          "destinationFieldName": "segment"
+        }
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        -192,
+        1136
+      ],
+      "id": "7e9d5d7b-b22f-4bb1-9e3c-64227b29eddd",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "segments",
+        "include": "allOtherFields",
+        "options": {
+          "destinationFieldName": "segment"
+        }
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        32,
+        -368
+      ],
+      "id": "623087b9-a6e1-4dc1-b33e-dfc2170a31ae",
+      "name": "Split Out1"
+    },
+    {
+      "parameters": {
+        "language": "python",
+        "pythonCode": "# Loop over input items and add a new field called 'myNewField' to the JSON of each one\nfor item in _input.all():\n  item.json.segment_title = item.json.segment.segment_title\nreturn _input.all()\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        928,
+        64
+      ],
+      "id": "8b02ebf7-a156-4554-b7e5-2fcec1d573ec",
+      "name": "Get Segment Titles - Code in Python"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "267c4f4b-fe31-47fd-869a-939521f74366",
+              "name": "episode_id",
+              "value": "={{ $json.response.episode.episode_id }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2272,
+        64
+      ],
+      "id": "5a916826-f31b-481e-a169-2293d7bc39fd",
+      "name": "Get Episode ID - Edit Fields"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.spreaker.com/v2/episodes/{{ $json.episode_id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "feed_chapters_enabled",
+              "value": "true"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2496,
+        64
+      ],
+      "id": "d9f0f06a-c4f9-4ce7-93fd-436b7f2f3eac",
+      "name": "Include chapters in description- HTTP Request3",
+      "credentials": {
+        "oAuth2Api": {
+          "id": "wOzqr87DZPKk1LU1",
+          "name": "Spreaker OAuth2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "maxItems": 40
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        -3776,
+        224
+      ],
+      "id": "a5d2b569-32a8-4b54-9758-d17db3a753f4",
+      "name": "Limit dataset for context - Limit"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "articles",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        -3104,
+        224
+      ],
+      "id": "15170c34-d05c-43e7-9b65-5923b41d8b57",
+      "name": "Aggregate1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googlePalmApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"contents\": [{\n    \"parts\":[{\n      \"text\": {{ $json.transcript_prompt_json }}\n    }]\n  }],\n  \"generationConfig\": {\n    \"responseModalities\": [\"AUDIO\"],\n    \"speechConfig\": {\n      \"multiSpeakerVoiceConfig\": {\n        \"speakerVoiceConfigs\": [{\n            \"speaker\": \"Samuel Reid\",\n            \"voiceConfig\": {\n              \"prebuiltVoiceConfig\": {\n                \"voiceName\": \"Algenib\"\n              }\n            }\n          }, {\n            \"speaker\": \"Clara Ward\",\n            \"voiceConfig\": {\n              \"prebuiltVoiceConfig\": {\n                \"voiceName\": \"Erinome\"\n              }\n            }\n          }]\n      }\n    }\n  },\n  \"model\": \"gemini-2.5-flash-preview-tts\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        1040
+      ],
+      "id": "a2b5c560-efd7-4589-8718-36166bfe091f",
+      "name": "TTS LLM - HTTP Request",
+      "notesInFlow": false,
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Epswx1Tbh6kFXRgj",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google News World RSS Read1": {
+      "main": [
+        [
+          {
+            "node": "Limit dataset for context - Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Redundant Content field - Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Cleaned Articles - Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Session ID - Code in Python": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Create Session ID - HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Session ID - HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Mock Transcript LLM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Podcast Transcript - HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Gather Transcript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Podcast Transcript Writer Agent Output - Limit": {
+      "main": [
+        [
+          {
+            "node": "Select Transcript - Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Transcript - Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Extract data from JSON - Code in Python",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cleaned Articles - Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Aggregate1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Articles": {
+      "main": [
+        [
+          {
+            "node": "Generate Session ID - Code in Python",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Expect audio/L16;codec=pcm;rate=24000 - If": {
+      "main": [
+        [
+          {
+            "node": "PCM to WAV - Code in Python",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Expect audio/L16;codec=pcm;rate=24000 - Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PCM to WAV - Code in Python": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract data from JSON - Code in Python": {
+      "main": [
+        [
+          {
+            "node": "Transcript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcript": {
+      "main": [
+        [
+          {
+            "node": "Split Out1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Mock TTS LLM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Segments for Spreaker - Code in Python": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Publish to Spreaker - HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google News World RSS Read": {
+      "main": [
+        [
+          {
+            "node": "Limit dataset for testing - Limit1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Redundant Content field - Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Cleaned Articles - Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Articles1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Session ID - Code in Python1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Create Session ID - HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Session ID - HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Create Podcast Transcript - HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Podcast Transcript - HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Select Podcast Transcript Writer Agent Output - Limit1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Podcast Transcript Writer Agent Output - Limit1": {
+      "main": [
+        [
+          {
+            "node": "Select Transcript - Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Transcript - Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Extract data from JSON - Code in Python1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cleaned Articles - Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Articles1": {
+      "main": [
+        [
+          {
+            "node": "Generate Session ID - Code in Python1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Expect audio/L16;codec=pcm;rate=24000 - If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Expect audio/L16;codec=pcm;rate=24000 - If1": {
+      "main": [
+        [
+          {
+            "node": "PCM to WAV - Code in Python1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Expect audio/L16;codec=pcm;rate=24000 - Stop and Error1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "JSON Transcript Prompt - Code in Python1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit dataset for testing - Limit1": {
+      "main": [
+        [
+          {
+            "node": "Remove Redundant Content field - Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Constants1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PCM to WAV - Code in Python1": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Extract data from JSON - Code in Python1": {
+      "main": [
+        [
+          {
+            "node": "Transcript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Constants1": {
+      "main": [
+        [
+          {
+            "node": "Google News World RSS Read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcript1": {
+      "main": [
+        [
+          {
+            "node": "Prepare Segments for Spreaker - Code in Python1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "JSON Transcript Prompt - Code in Python1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Segments for Spreaker - Code in Python1": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Publish to Spreaker - HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Expect audio/L16;codec=pcm;rate=24000 - If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Gather WAVs",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "TTS LLM - HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get durations - Code in Python": {
+      "main": [
+        [
+          {
+            "node": "Get offsets - Code in Python",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get offsets - Code in Python": {
+      "main": [
+        [
+          {
+            "node": "Merge WAVs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge WAVs": {
+      "main": [
+        [
+          {
+            "node": "Spreaker Chapters - Code in Python",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Spreaker Chapters - Code in Python": {
+      "main": [
+        [
+          {
+            "node": "Publish to Spreaker - HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish to Spreaker - HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "Get Episode ID - Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge2": {
+      "main": [
+        [
+          {
+            "node": "Get Segment Titles - Code in Python",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "Merge3",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "HTTP Request3": {
+      "main": [
+        [
+          {
+            "node": "Merge3",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "HTTP Request4": {
+      "main": [
+        [
+          {
+            "node": "Merge3",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "HTTP Request5": {
+      "main": [
+        [
+          {
+            "node": "Merge3",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "HTTP Request6": {
+      "main": [
+        [
+          {
+            "node": "Merge3",
+            "type": "main",
+            "index": 5
+          }
+        ]
+      ]
+    },
+    "HTTP Request7": {
+      "main": [
+        [
+          {
+            "node": "Merge3",
+            "type": "main",
+            "index": 6
+          }
+        ]
+      ]
+    },
+    "No Operation, do nothing": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request7",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP Request6",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP Request5",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP Request4",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP Request3",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP Request8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request8": {
+      "main": [
+        [
+          {
+            "node": "Merge3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge3": {
+      "main": [
+        [
+          {
+            "node": "Gather WAVs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mock TTS LLM": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gather WAVs": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Mock Transcript LLM": {
+      "main": [
+        [
+          {
+            "node": "Create Podcast Transcript - HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Podcast Transcript - HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Podcast Transcript - HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "Gather Transcript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gather Transcript": {
+      "main": [
+        [
+          {
+            "node": "Select Podcast Transcript Writer Agent Output - Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Google News World RSS Read1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "JSON Transcript Prompt - Code in Python": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "JSON Transcript Prompt - Code in Python",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out1": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Segment Titles - Code in Python": {
+      "main": [
+        [
+          {
+            "node": "Get durations - Code in Python",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Episode ID - Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Include chapters in description- HTTP Request3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit dataset for context - Limit": {
+      "main": [
+        [
+          {
+            "node": "Remove Redundant Content field - Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate1": {
+      "main": [
+        [
+          {
+            "node": "Articles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TTS LLM - HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": {
+    "node:Schedule Trigger": {
+      "recurrenceRules": []
+    }
+  },
+  "meta": {
+    "instanceId": "92b8421711ae8df40c3c3fa637d9f083aca1b2eda6d0c220afb5579133714d99"
+  },
+  "pinData": {},
+  "versionId": "fa417296-3ab0-4106-a637-d0bc3a150e01",
+  "triggerCount": 1,
+  "tags": [],
+  "shared": [
+    {
+      "createdAt": "2025-11-16T11:45:12.240Z",
+      "updatedAt": "2025-11-16T11:45:12.240Z",
+      "role": "workflow:owner",
+      "workflowId": "ugdd0FSoSEirA4DJ",
+      "projectId": "Q9bG6WqJwNe2kwVK",
+      "project": {
+        "createdAt": "2025-11-16T11:45:06.401Z",
+        "updatedAt": "2025-11-16T11:45:09.751Z",
+        "id": "Q9bG6WqJwNe2kwVK",
+        "name": "Asjad Syed <syedasjadsyed@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null
+      }
+    }
+  ]
+}
