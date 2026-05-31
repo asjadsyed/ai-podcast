@@ -19,7 +19,7 @@ x-n8n-common-build: &n8n-common-build
 services:
   postgres:
     image: postgres:16
-    restart: unless-stopped
+    restart: "unless-stopped"
     environment:
       - POSTGRES_USER
       - POSTGRES_PASSWORD
@@ -37,7 +37,7 @@ services:
     build:
       <<: *n8n-common-build
       target: n8n
-    restart: unless-stopped
+    restart: "unless-stopped"
     ports:
       - 5678:5678
     depends_on:
@@ -65,6 +65,7 @@ services:
       - "11434:11434"
     volumes:
       - ollama_storage:/root/.ollama
+    restart: "unless-stopped"
 
   adk:
     build:
@@ -73,6 +74,7 @@ services:
      - "8000:8000"
     env_file:
       - .env
+    restart: "unless-stopped"
 
 volumes:
   db_storage:
