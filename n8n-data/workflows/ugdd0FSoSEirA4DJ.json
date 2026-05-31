@@ -1,6 +1,6 @@
 {
   "createdAt": "2025-11-08T02:03:14.532Z",
-  "updatedAt": "2026-05-31T09:26:58.476Z",
+  "updatedAt": "2026-05-31T16:52:22.276Z",
   "id": "ugdd0FSoSEirA4DJ",
   "name": "World News",
   "active": true,
@@ -194,7 +194,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{\n  JSON.stringify(\n    {\n      appName: \"podcast_transcript_agent\",\n      userId: \"user\",\n      sessionId: $json.id,\n      newMessage: {\n        role: \"user\",\n        parts: [\n          {\n            text: `A daily news podcast, Global Crossroads, covering world news, between Samuel Reid and Clara Ward covering these stories: \\n\\n${JSON.stringify($('Articles').item.json.articles)}\\n` }\n        ]\n      },\n      streaming: true,\n      stateDelta: null\n    }\n  )\n}}\n",
+        "jsonBody": "={{\n  JSON.stringify(\n    {\n      appName: \"podcast_transcript_agent\",\n      userId: \"user\",\n      sessionId: $json.id,\n      newMessage: {\n        role: \"user\",\n        parts: [\n          {\n            text: `A daily news podcast, Global Crossroads, covering world news, between Samuel Reid and Clara Ward covering these stories: \\n\\n${JSON.stringify($('Articles').item.json.articles)}\\n` }\n        ]\n      },\n      streaming: false,\n      stateDelta: null\n    }\n  )\n}}\n",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
@@ -667,7 +667,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{\n  JSON.stringify(\n    {\n      appName: \"podcast_transcript_agent\",\n      userId: \"user\",\n      sessionId: $json.id,\n      newMessage: {\n        role: \"user\",\n        parts: [\n          {\n            text: `A daily news podcast, Global Crossroads, covering world news, between Samuel Reid and Clara Ward covering these stories: \\n\\n${JSON.stringify($('Articles1').item.json.articles)}\\n` }\n        ]\n      },\n      streaming: true,\n      stateDelta: null\n    }\n  )\n}}\n",
+        "jsonBody": "={{\n  JSON.stringify(\n    {\n      appName: \"podcast_transcript_agent\",\n      userId: \"user\",\n      sessionId: $json.id,\n      newMessage: {\n        role: \"user\",\n        parts: [\n          {\n            text: `A daily news podcast, Global Crossroads, covering world news, between Samuel Reid and Clara Ward covering these stories: \\n\\n${JSON.stringify($('Articles1').item.json.articles)}\\n` }\n        ]\n      },\n      streaming: false,\n      stateDelta: null\n    }\n  )\n}}\n",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
@@ -1455,7 +1455,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{\n  JSON.stringify(\n    {\n      appName: \"podcast_transcript_agent\",\n      userId: \"user\",\n      sessionId: $json.id,\n      newMessage: {\n        role: \"user\",\n        parts: [\n          {\n            text: `You are writing a daily news podcast for a show called Global Crossroads, by Early Edition Report. The host is Samuel Reid and expert is Clara Ward.\\n\\nRequirements:\\n* Use plain, natural spoken English, like a calm public radio host\\n* The final episode's \"summary\" field must be easy to scan - use \"\\\\n\\\\n\" for two line breaks so the episode description is not a single block of text.\\n* Don't repeat the podcast's title in the episode's title. A good episode title is straight to the point and clearly states what the episode is about. Avoid title/subtitle separators in the episode title.\\n* Length-wise, the podcast should be five minutes.\\n* All content (Title, Summary, Segment titles, and Speaker dialogues) must be factual, concrete (related to the news story), and non-dramatic - do not sensationalize.\\n* Make sure that the conversations in introduction and conclusion are concrete, not hand-wavy and abstract - especially ensure the expert's final thoughts are not about \"interconnectedness\".\\n* In the introduction and conclusion, Samuel and Clara must explicitly refer to specific stories from today's articles by naming the relevant countries, people, organizations, regions, conflicts, elections, policies, or events, rather than speaking only in general terms about world events.* Clara's final comment in the conclusion must give a concrete factual observation or implication about one named story (or a clearly related cluster of stories) from today, rather than a high-level reflection on global affairs as a whole.\\n* Episode title and all non-intro/non-conclusion segment titles must include at least one concrete named actor or event from the articles (country, city, leader, organization, conflict, election, court case, policy, etc.) and indicate what is happening.\\n* Do not use broad thematic or catch-all labels; each non-intro/non-conclusion segment title must correspond to one specific story or a small cluster of clearly related stories from the articles.\\n* Weave this exact AI disclosure naturally into the hosts's self-introduction, which will be past the episode hook: \"[...], and this episode is written and narrated with the help of AI.\"\\n* Cover as many stories as possible, they are sorted by importande and relevance.\\n\\n---\\n\\nToday you are covering these stories: \\n${JSON.stringify($('Articles').item.json.articles)}\\n` }\n        ]\n      },\n      streaming: true,\n      stateDelta: null\n    }\n  )\n}}\n",
+        "jsonBody": "={{\n  JSON.stringify(\n    {\n      appName: \"podcast_transcript_agent\",\n      userId: \"user\",\n      sessionId: $json.id,\n      newMessage: {\n        role: \"user\",\n        parts: [\n          {\n            text: `You are writing a daily news podcast for a show called Global Crossroads, by Early Edition Report. The host is Samuel Reid and expert is Clara Ward.\\n\\nRequirements:\\n* Use plain, natural spoken English, like a calm public radio host\\n* The final episode's \"summary\" field must be easy to scan - use \"\\\\n\\\\n\" for two line breaks so the episode description is not a single block of text.\\n* Don't repeat the podcast's title in the episode's title. A good episode title is straight to the point and clearly states what the episode is about. Avoid title/subtitle separators in the episode title.\\n* Length-wise, the podcast should be five minutes.\\n* All content (Title, Summary, Segment titles, and Speaker dialogues) must be factual, concrete (related to the news story), and non-dramatic - do not sensationalize.\\n* Make sure that the conversations in introduction and conclusion are concrete, not hand-wavy and abstract - especially ensure the expert's final thoughts are not about \"interconnectedness\".\\n* In the introduction and conclusion, Samuel and Clara must explicitly refer to specific stories from today's articles by naming the relevant countries, people, organizations, regions, conflicts, elections, policies, or events, rather than speaking only in general terms about world events.* Clara's final comment in the conclusion must give a concrete factual observation or implication about one named story (or a clearly related cluster of stories) from today, rather than a high-level reflection on global affairs as a whole.\\n* Episode title and all non-intro/non-conclusion segment titles must include at least one concrete named actor or event from the articles (country, city, leader, organization, conflict, election, court case, policy, etc.) and indicate what is happening.\\n* Do not use broad thematic or catch-all labels; each non-intro/non-conclusion segment title must correspond to one specific story or a small cluster of clearly related stories from the articles.\\n* Weave this exact AI disclosure naturally into the hosts's self-introduction, which will be past the episode hook: \"[...], and this episode is written and narrated with the help of AI.\"\\n* Cover as many stories as possible, they are sorted by importande and relevance.\\n\\n---\\n\\nToday you are covering these stories: \\n${JSON.stringify($('Articles').item.json.articles)}\\n` }\n        ]\n      },\n      streaming: false,\n      stateDelta: null\n    }\n  )\n}}\n",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
@@ -2571,19 +2571,19 @@
     "instanceId": "92b8421711ae8df40c3c3fa637d9f083aca1b2eda6d0c220afb5579133714d99"
   },
   "pinData": {},
-  "versionId": "ddd5a530-1583-42c2-80db-1f73b28503fc",
+  "versionId": "7b488a2b-0439-417f-b3e0-91f34c4b5bf5",
   "triggerCount": 1,
   "tags": [],
   "shared": [
     {
-      "createdAt": "2026-05-31T09:26:48.248Z",
-      "updatedAt": "2026-05-31T09:26:48.248Z",
+      "createdAt": "2026-05-31T09:45:48.214Z",
+      "updatedAt": "2026-05-31T09:45:48.214Z",
       "role": "workflow:owner",
       "workflowId": "ugdd0FSoSEirA4DJ",
       "projectId": "pMqklDBYtmB7B5vf",
       "project": {
-        "createdAt": "2026-05-31T09:26:16.660Z",
-        "updatedAt": "2026-05-31T09:26:41.728Z",
+        "createdAt": "2026-05-31T09:45:12.182Z",
+        "updatedAt": "2026-05-31T09:45:36.462Z",
         "id": "pMqklDBYtmB7B5vf",
         "name": "Asjad Syed <syedasjadsyed@gmail.com>",
         "type": "personal",
