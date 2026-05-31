@@ -1,6 +1,6 @@
 {
   "createdAt": "2025-11-08T02:03:14.532Z",
-  "updatedAt": "2025-11-29T04:36:21.414Z",
+  "updatedAt": "2025-12-13T15:04:54.191Z",
   "id": "ugdd0FSoSEirA4DJ",
   "name": "World News",
   "active": true,
@@ -12,10 +12,32 @@
       "typeVersion": 1,
       "position": [
         -4448,
-        128
+        64
       ],
       "id": "cd4eddc9-1a2e-40be-b565-f8b0b094b8c1",
       "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://api.spreaker.com/v2/me",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -4000,
+        160
+      ],
+      "id": "3e52f44e-8ede-4cf7-9cd4-ab47feb184e0",
+      "name": "Verify Spreaker Credentials",
+      "credentials": {
+        "oAuth2Api": {
+          "id": "JLQWjGDCPT2558cV",
+          "name": "Spreaker OAuth2"
+        }
+      }
     },
     {
       "parameters": {
@@ -25,11 +47,11 @@
       "type": "n8n-nodes-base.rssFeedRead",
       "typeVersion": 1.2,
       "position": [
-        -4000,
-        224
+        -3776,
+        160
       ],
       "id": "3060505c-b0c3-42c4-8d24-a470067a25ca",
-      "name": "Google News World RSS Read1"
+      "name": "Google News World - RSS Read"
     },
     {
       "parameters": {
@@ -78,8 +100,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        -3552,
-        224
+        -3328,
+        160
       ],
       "id": "a9270bfb-994d-46ac-b19d-95fa190ca33a",
       "name": "Remove Redundant Content field - Edit Fields"
@@ -92,8 +114,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -2656,
-        224
+        -2432,
+        160
       ],
       "id": "f4187b2d-9778-43c3-8729-9c16a39eefd8",
       "name": "Generate Session ID - Code in Python"
@@ -127,11 +149,11 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        -2432,
-        224
+        -2208,
+        160
       ],
       "id": "2e4f14e0-be74-4b9a-a353-d7aac92161fd",
-      "name": "Edit Fields1"
+      "name": "Prepare Session ID Input - Edit Fields"
     },
     {
       "parameters": {
@@ -151,11 +173,11 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        -2208,
-        224
+        -1984,
+        160
       ],
       "id": "68811335-9d65-4a1d-801c-b3c570076513",
-      "name": "Create Session ID - HTTP Request"
+      "name": "Register Session ID - HTTP Request"
     },
     {
       "parameters": {
@@ -178,8 +200,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        -1760,
-        128
+        -1536,
+        64
       ],
       "id": "5eed8acd-63dd-4b74-b3d6-b51ed7c07968",
       "name": "Create Podcast Transcript - HTTP Request",
@@ -192,11 +214,11 @@
       "type": "n8n-nodes-base.limit",
       "typeVersion": 1,
       "position": [
-        -1312,
-        224
+        -1088,
+        160
       ],
       "id": "811b83d6-06c0-4c30-8389-a1f622932fe9",
-      "name": "Select Podcast Transcript Writer Agent Output - Limit"
+      "name": "Podcast Transcript Writer Agent Output"
     },
     {
       "parameters": {
@@ -215,8 +237,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        -1088,
-        224
+        -864,
+        160
       ],
       "id": "f8296bb0-48fa-4d30-baeb-ba791a4091a5",
       "name": "Select Transcript - Edit Fields"
@@ -256,19 +278,19 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        -3328,
-        224
+        -3104,
+        160
       ],
       "id": "d88d3672-4463-4c60-8646-f5bde56e5ad9",
-      "name": "Cleaned Articles - Edit Fields"
+      "name": "Clean Articles - Edit Fields"
     },
     {
       "parameters": {},
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
       "position": [
-        -2880,
-        224
+        -2656,
+        160
       ],
       "id": "92c26647-7da4-47f8-9e29-f615061662ef",
       "name": "Articles"
@@ -280,8 +302,8 @@
       "type": "n8n-nodes-base.stopAndError",
       "typeVersion": 1,
       "position": [
-        1152,
-        1280
+        1376,
+        1216
       ],
       "id": "17b1eb8e-4244-4499-9ff4-c58f42fa8af5",
       "name": "Expect audio/L16;codec=pcm;rate=24000 - Stop and Error"
@@ -313,8 +335,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        928,
-        1040
+        1152,
+        976
       ],
       "id": "c6551c7c-b7e1-4ad0-b13b-90577f1cb350",
       "name": "Expect audio/L16;codec=pcm;rate=24000 - If"
@@ -331,8 +353,8 @@
       "type": "n8n-nodes-base.convertToFile",
       "typeVersion": 1.1,
       "position": [
-        -3840,
-        2480
+        -4448,
+        1440
       ],
       "id": "ccc1ce85-5c32-4dcd-85b0-c93c0c892cb6",
       "name": "PCM - Convert to File"
@@ -351,7 +373,7 @@
       "typeVersion": 1.2,
       "position": [
         -4448,
-        320
+        256
       ],
       "id": "a260f442-279c-4914-a727-b0f2617ac887",
       "name": "Schedule Trigger"
@@ -364,8 +386,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1152,
-        1088
+        1376,
+        1024
       ],
       "id": "d89f7e68-6555-4405-ab1d-c21466cc41b4",
       "name": "PCM to WAV - Code in Python",
@@ -379,8 +401,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -864,
-        224
+        -640,
+        160
       ],
       "id": "79bde8cc-645c-4c97-8949-de37a385b9d1",
       "name": "Extract data from JSON - Code in Python"
@@ -423,14 +445,14 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        -3392,
-        2656
+        -4000,
+        1664
       ],
       "id": "74bcb033-0a27-4e79-a3e3-99428e1fef5f",
       "name": "Publish to Spreaker - HTTP Request",
       "credentials": {
         "oAuth2Api": {
-          "id": "wOzqr87DZPKk1LU1",
+          "id": "JLQWjGDCPT2558cV",
           "name": "Spreaker OAuth2"
         }
       }
@@ -440,8 +462,8 @@
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
       "position": [
-        -640,
-        224
+        -416,
+        160
       ],
       "id": "c6b90712-4697-4bdc-8794-9bc74ef50414",
       "name": "Transcript"
@@ -454,8 +476,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -3840,
-        2656
+        -4448,
+        1664
       ],
       "id": "37d86b64-825f-4523-acb5-2dbfe80039c5",
       "name": "Prepare Segments for Spreaker - Code in Python"
@@ -469,8 +491,8 @@
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.2,
       "position": [
-        -3616,
-        2656
+        -4224,
+        1664
       ],
       "id": "bddf2c13-4a24-4ece-8fbb-26e6db0b58b7",
       "name": "Merge"
@@ -483,8 +505,8 @@
       "type": "n8n-nodes-base.rssFeedRead",
       "typeVersion": 1.2,
       "position": [
-        -3392,
-        2896
+        -4000,
+        2080
       ],
       "id": "e81c2913-2473-46a1-a0a4-4fcce427629b",
       "name": "Google News World RSS Read"
@@ -536,8 +558,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        -2944,
-        2896
+        -3552,
+        2080
       ],
       "id": "d28567ed-d1ea-44ec-952d-c0daf9690662",
       "name": "Remove Redundant Content field - Edit Fields1"
@@ -551,8 +573,8 @@
       "type": "n8n-nodes-base.aggregate",
       "typeVersion": 1,
       "position": [
-        -2496,
-        2896
+        -3104,
+        2080
       ],
       "id": "9a1eb067-4601-4875-9854-78c2631027f3",
       "name": "Aggregate"
@@ -565,8 +587,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -2048,
-        2896
+        -2656,
+        2080
       ],
       "id": "97266ce4-c7e1-4132-9b4e-1ee26e03178b",
       "name": "Generate Session ID - Code in Python1"
@@ -600,8 +622,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        -1824,
-        2896
+        -2432,
+        2080
       ],
       "id": "bfa80985-8e87-4ab5-b2fd-6e740f4ff1af",
       "name": "Edit Fields"
@@ -624,8 +646,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        -1600,
-        2896
+        -2208,
+        2080
       ],
       "id": "d5e56253-85e3-4568-8029-a0a735d87a93",
       "name": "Create Session ID - HTTP Request1"
@@ -651,8 +673,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        -1376,
-        2896
+        -1984,
+        2080
       ],
       "id": "be4b4517-f7f1-4a83-b554-49754c3c01c9",
       "name": "Create Podcast Transcript - HTTP Request1",
@@ -665,8 +687,8 @@
       "type": "n8n-nodes-base.limit",
       "typeVersion": 1,
       "position": [
-        -1152,
-        2896
+        -1760,
+        2080
       ],
       "id": "2d8aaab0-c552-4a1f-80b9-5c9fb1047480",
       "name": "Select Podcast Transcript Writer Agent Output - Limit1"
@@ -688,8 +710,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        -928,
-        2896
+        -1536,
+        2080
       ],
       "id": "bf607ce6-45f7-4e04-b881-6e805a92c1f7",
       "name": "Select Transcript - Edit Fields1"
@@ -729,8 +751,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        -2720,
-        2896
+        -3328,
+        2080
       ],
       "id": "fa953dec-9573-4b58-aa8a-52b6d0a97ac3",
       "name": "Cleaned Articles - Edit Fields1"
@@ -740,8 +762,8 @@
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
       "position": [
-        -2272,
-        2896
+        -2880,
+        2080
       ],
       "id": "784eb5af-2ec9-476c-af57-bcee7823866b",
       "name": "Articles1"
@@ -760,8 +782,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        -32,
-        2992
+        -640,
+        2176
       ],
       "id": "a637cddd-7fb0-4352-b8fc-02561f04489a",
       "name": "HTTP Request1",
@@ -770,7 +792,7 @@
       "waitBetweenTries": 5000,
       "credentials": {
         "googlePalmApi": {
-          "id": "Epswx1Tbh6kFXRgj",
+          "id": "QfLdxPiBnNi6jMTA",
           "name": "Google Gemini(PaLM) Api account"
         }
       }
@@ -782,8 +804,8 @@
       "type": "n8n-nodes-base.stopAndError",
       "typeVersion": 1,
       "position": [
-        416,
-        3088
+        -192,
+        2272
       ],
       "id": "441c7e93-2dbc-45a2-959c-0d93144b6368",
       "name": "Expect audio/L16;codec=pcm;rate=24000 - Stop and Error1"
@@ -815,8 +837,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        192,
-        2992
+        -416,
+        2176
       ],
       "id": "c4863af3-0dd0-4736-9f91-1b73bedd5b74",
       "name": "Expect audio/L16;codec=pcm;rate=24000 - If1"
@@ -829,8 +851,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -256,
-        2992
+        -864,
+        2176
       ],
       "id": "acc8ffe0-d1e7-4e0a-b6f9-643ee4804f0e",
       "name": "JSON Transcript Prompt - Code in Python1"
@@ -842,8 +864,8 @@
       "type": "n8n-nodes-base.limit",
       "typeVersion": 1,
       "position": [
-        -3168,
-        2896
+        -3776,
+        2080
       ],
       "id": "deb1f6f5-5167-4e1f-a50b-e4f4dd82dbc6",
       "name": "Limit dataset for testing - Limit1"
@@ -861,8 +883,8 @@
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
-        -3840,
-        2896
+        -4448,
+        2080
       ],
       "id": "1502b7ac-deeb-4463-9afd-30cb2d3854e5",
       "name": "Schedule Trigger1",
@@ -876,8 +898,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        416,
-        2896
+        -192,
+        2080
       ],
       "id": "9578757d-cc98-4b59-a158-b92223d2bb7c",
       "name": "PCM to WAV - Code in Python1",
@@ -891,8 +913,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -704,
-        2896
+        -1312,
+        2080
       ],
       "id": "6f1094ab-3d5f-484e-850a-af9d185864ce",
       "name": "Extract data from JSON - Code in Python1"
@@ -920,8 +942,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        -3616,
-        2896
+        -4224,
+        2080
       ],
       "id": "5f302a8b-9ac3-4f85-94c6-1f1909a19d56",
       "name": "Constants1"
@@ -964,14 +986,14 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        864,
-        2800
+        256,
+        1984
       ],
       "id": "d91066fe-b336-4482-92ba-158fc5c7942e",
       "name": "Publish to Spreaker - HTTP Request1",
       "credentials": {
         "oAuth2Api": {
-          "id": "wOzqr87DZPKk1LU1",
+          "id": "JLQWjGDCPT2558cV",
           "name": "Spreaker OAuth2"
         }
       }
@@ -981,8 +1003,8 @@
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
       "position": [
-        -480,
-        2896
+        -1088,
+        2080
       ],
       "id": "5d3dec04-2ea2-4b5f-9c17-5e44d2fb79dd",
       "name": "Transcript1"
@@ -995,8 +1017,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        416,
-        2704
+        -192,
+        1888
       ],
       "id": "b60027b8-e62c-4521-8b37-4436a56f6c75",
       "name": "Prepare Segments for Spreaker - Code in Python1"
@@ -1010,8 +1032,8 @@
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.2,
       "position": [
-        640,
-        2800
+        32,
+        1984
       ],
       "id": "d21840f2-47de-4e0b-b263-5e4b7958e70e",
       "name": "Merge1"
@@ -1023,8 +1045,8 @@
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        704,
-        1040
+        928,
+        976
       ],
       "id": "34b17b28-6815-493a-8fb1-88b796bd1689",
       "name": "Wait",
@@ -1037,8 +1059,8 @@
       "type": "n8n-nodes-base.splitInBatches",
       "typeVersion": 3,
       "position": [
-        256,
-        1136
+        480,
+        1072
       ],
       "id": "cb6c5a82-6b40-41c0-8965-fbb6b58d6b15",
       "name": "Loop Over Items"
@@ -1051,8 +1073,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1152,
-        64
+        1376,
+        -16
       ],
       "id": "2c0d85e6-9abc-467a-8ee8-85b90de2b5f4",
       "name": "Get durations - Code in Python"
@@ -1065,8 +1087,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1376,
-        64
+        1600,
+        -16
       ],
       "id": "df09293a-3a95-4854-84f9-634ced234c32",
       "name": "Get offsets - Code in Python"
@@ -1079,8 +1101,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1600,
-        64
+        1824,
+        -16
       ],
       "id": "8eddaccf-6618-4cef-89d2-742c28ada3e7",
       "name": "Merge WAVs"
@@ -1093,8 +1115,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1824,
-        64
+        2048,
+        -16
       ],
       "id": "dfa9c201-3597-4d61-a074-bcb5b5e1c50d",
       "name": "Spreaker Chapters - Code in Python"
@@ -1141,14 +1163,14 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2048,
-        64
+        2272,
+        -16
       ],
       "id": "fb3c7b63-5a05-4f54-bd5d-de8ee8662ca6",
-      "name": "Publish to Spreaker - HTTP Request2",
+      "name": "Publish to Spreaker",
       "credentials": {
         "oAuth2Api": {
-          "id": "wOzqr87DZPKk1LU1",
+          "id": "JLQWjGDCPT2558cV",
           "name": "Spreaker OAuth2"
         }
       }
@@ -1162,11 +1184,11 @@
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.2,
       "position": [
-        704,
-        64
+        928,
+        -16
       ],
       "id": "3f471101-c070-4c7a-b61d-2d63935a4667",
-      "name": "Merge2"
+      "name": "Merge Transcript and WAVs - Merge"
     },
     {
       "parameters": {
@@ -1183,11 +1205,11 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        32,
-        -16
+        256,
+        -80
       ],
       "id": "7a529020-2164-47da-8b32-09e0ba0c4364",
-      "name": "HTTP Request2"
+      "name": "Chapter 2 - HTTP Request"
     },
     {
       "parameters": {
@@ -1204,11 +1226,11 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        32,
-        176
+        256,
+        112
       ],
       "id": "c4047458-8237-4d45-9d30-fe42d2d2a9e4",
-      "name": "HTTP Request3"
+      "name": "Chapter 3 - HTTP Request"
     },
     {
       "parameters": {
@@ -1225,11 +1247,11 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        32,
-        368
+        256,
+        304
       ],
       "id": "8a3a0d41-b061-4a24-955c-d73fef0a867c",
-      "name": "HTTP Request4"
+      "name": "Chapter 4 - HTTP Request"
     },
     {
       "parameters": {
@@ -1246,11 +1268,11 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        32,
-        560
+        256,
+        496
       ],
       "id": "a1434fa7-8f53-4dd9-abe0-4d2ec467ca3c",
-      "name": "HTTP Request5"
+      "name": "Chapter 5 - HTTP Request"
     },
     {
       "parameters": {
@@ -1267,11 +1289,11 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        32,
-        752
+        256,
+        688
       ],
       "id": "4e8bf108-b525-4681-b059-319192ff06a7",
-      "name": "HTTP Request6"
+      "name": "Chapter 6 - HTTP Request"
     },
     {
       "parameters": {
@@ -1288,22 +1310,22 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        32,
-        944
+        256,
+        880
       ],
       "id": "24189d62-5212-4bd4-8448-741179eeb586",
-      "name": "HTTP Request7"
+      "name": "Chapter 7 - HTTP Request"
     },
     {
       "parameters": {},
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
       "position": [
-        -192,
-        368
+        32,
+        304
       ],
       "id": "44861fd1-f30f-4868-984f-b197ce971f7a",
-      "name": "No Operation, do nothing"
+      "name": "Download Mock Chapter WAVs"
     },
     {
       "parameters": {
@@ -1320,11 +1342,11 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        32,
-        -208
+        256,
+        -272
       ],
       "id": "3b7a9f74-9a86-4193-98c9-a237b281f410",
-      "name": "HTTP Request8"
+      "name": "Chapter 1 - HTTP Request"
     },
     {
       "parameters": {
@@ -1333,8 +1355,8 @@
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.2,
       "position": [
-        256,
-        288
+        480,
+        224
       ],
       "id": "6b008bec-dbff-4f3e-9eb3-34fae7029326",
       "name": "Merge3"
@@ -1367,8 +1389,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        -416,
-        624
+        -192,
+        560
       ],
       "id": "27a291c6-69c1-4ddf-a12e-e5a83d085899",
       "name": "Mock TTS LLM"
@@ -1378,8 +1400,8 @@
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
       "position": [
-        496,
-        368
+        704,
+        352
       ],
       "id": "112c89a6-2601-4b88-90a2-b90bd53f6b15",
       "name": "Gather WAVs"
@@ -1412,8 +1434,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        -1984,
-        224
+        -1760,
+        160
       ],
       "id": "b1c7d651-35c0-4ba8-bacf-4c3bf4140e89",
       "name": "Mock Transcript LLM"
@@ -1439,8 +1461,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        -1760,
-        320
+        -1536,
+        256
       ],
       "id": "576c46c7-7687-40c8-b28a-bd8f053f5245",
       "name": "Create Podcast Transcript - HTTP Request2",
@@ -1451,8 +1473,8 @@
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
       "position": [
-        -1536,
-        224
+        -1312,
+        160
       ],
       "id": "5ed93415-76b2-406f-b32f-ee53a2cf8311",
       "name": "Gather Transcript"
@@ -1487,7 +1509,7 @@
       "typeVersion": 3.4,
       "position": [
         -4224,
-        224
+        160
       ],
       "id": "82945564-d260-4fec-905f-c7fa3c6a40f6",
       "name": "Config"
@@ -1500,8 +1522,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        32,
-        1136
+        256,
+        1072
       ],
       "id": "f47276c1-b3c5-4bd2-8749-9041e8a4e1b2",
       "name": "JSON Transcript Prompt - Code in Python"
@@ -1517,11 +1539,11 @@
       "type": "n8n-nodes-base.splitOut",
       "typeVersion": 1,
       "position": [
-        -192,
-        1136
+        32,
+        1072
       ],
       "id": "7e9d5d7b-b22f-4bb1-9e3c-64227b29eddd",
-      "name": "Split Out"
+      "name": "Split Out TTS"
     },
     {
       "parameters": {
@@ -1534,11 +1556,11 @@
       "type": "n8n-nodes-base.splitOut",
       "typeVersion": 1,
       "position": [
-        32,
-        -368
+        256,
+        -448
       ],
       "id": "623087b9-a6e1-4dc1-b33e-dfc2170a31ae",
-      "name": "Split Out1"
+      "name": "Split Out Transcripts"
     },
     {
       "parameters": {
@@ -1548,8 +1570,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        928,
-        64
+        1152,
+        -16
       ],
       "id": "8b02ebf7-a156-4554-b7e5-2fcec1d573ec",
       "name": "Get Segment Titles - Code in Python"
@@ -1571,8 +1593,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2272,
-        64
+        2496,
+        -16
       ],
       "id": "5a916826-f31b-481e-a169-2293d7bc39fd",
       "name": "Get Episode ID - Edit Fields"
@@ -1598,14 +1620,14 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2496,
-        64
+        2720,
+        -16
       ],
       "id": "d9f0f06a-c4f9-4ce7-93fd-436b7f2f3eac",
-      "name": "Include chapters in description- HTTP Request3",
+      "name": "Include chapters in description",
       "credentials": {
         "oAuth2Api": {
-          "id": "wOzqr87DZPKk1LU1",
+          "id": "JLQWjGDCPT2558cV",
           "name": "Spreaker OAuth2"
         }
       }
@@ -1617,8 +1639,8 @@
       "type": "n8n-nodes-base.limit",
       "typeVersion": 1,
       "position": [
-        -3776,
-        224
+        -3552,
+        160
       ],
       "id": "a5d2b569-32a8-4b54-9758-d17db3a753f4",
       "name": "Limit dataset for context - Limit"
@@ -1632,11 +1654,11 @@
       "type": "n8n-nodes-base.aggregate",
       "typeVersion": 1,
       "position": [
-        -3104,
-        224
+        -2880,
+        160
       ],
       "id": "15170c34-d05c-43e7-9b65-5923b41d8b57",
-      "name": "Aggregate1"
+      "name": "Aggregate Articles"
     },
     {
       "parameters": {
@@ -1652,8 +1674,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        480,
-        1040
+        704,
+        976
       ],
       "id": "a2b5c560-efd7-4589-8718-36166bfe091f",
       "name": "TTS LLM - HTTP Request",
@@ -1662,7 +1684,7 @@
       "waitBetweenTries": 5000,
       "credentials": {
         "googlePalmApi": {
-          "id": "Epswx1Tbh6kFXRgj",
+          "id": "QfLdxPiBnNi6jMTA",
           "name": "Google Gemini(PaLM) Api account"
         }
       }
@@ -1680,7 +1702,7 @@
         ]
       ]
     },
-    "Google News World RSS Read1": {
+    "Google News World - RSS Read": {
       "main": [
         [
           {
@@ -1695,7 +1717,7 @@
       "main": [
         [
           {
-            "node": "Cleaned Articles - Edit Fields",
+            "node": "Clean Articles - Edit Fields",
             "type": "main",
             "index": 0
           }
@@ -1706,25 +1728,25 @@
       "main": [
         [
           {
-            "node": "Edit Fields1",
+            "node": "Prepare Session ID Input - Edit Fields",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Edit Fields1": {
+    "Prepare Session ID Input - Edit Fields": {
       "main": [
         [
           {
-            "node": "Create Session ID - HTTP Request",
+            "node": "Register Session ID - HTTP Request",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Create Session ID - HTTP Request": {
+    "Register Session ID - HTTP Request": {
       "main": [
         [
           {
@@ -1746,7 +1768,7 @@
         ]
       ]
     },
-    "Select Podcast Transcript Writer Agent Output - Limit": {
+    "Podcast Transcript Writer Agent Output": {
       "main": [
         [
           {
@@ -1768,11 +1790,11 @@
         ]
       ]
     },
-    "Cleaned Articles - Edit Fields": {
+    "Clean Articles - Edit Fields": {
       "main": [
         [
           {
-            "node": "Aggregate1",
+            "node": "Aggregate Articles",
             "type": "main",
             "index": 0
           }
@@ -1845,7 +1867,7 @@
       "main": [
         [
           {
-            "node": "Split Out1",
+            "node": "Split Out Transcripts",
             "type": "main",
             "index": 0
           },
@@ -2199,14 +2221,14 @@
       "main": [
         [
           {
-            "node": "Publish to Spreaker - HTTP Request2",
+            "node": "Publish to Spreaker",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Publish to Spreaker - HTTP Request2": {
+    "Publish to Spreaker": {
       "main": [
         [
           {
@@ -2217,7 +2239,7 @@
         ]
       ]
     },
-    "Merge2": {
+    "Merge Transcript and WAVs - Merge": {
       "main": [
         [
           {
@@ -2228,7 +2250,7 @@
         ]
       ]
     },
-    "HTTP Request2": {
+    "Chapter 2 - HTTP Request": {
       "main": [
         [
           {
@@ -2239,7 +2261,7 @@
         ]
       ]
     },
-    "HTTP Request3": {
+    "Chapter 3 - HTTP Request": {
       "main": [
         [
           {
@@ -2250,7 +2272,7 @@
         ]
       ]
     },
-    "HTTP Request4": {
+    "Chapter 4 - HTTP Request": {
       "main": [
         [
           {
@@ -2261,7 +2283,7 @@
         ]
       ]
     },
-    "HTTP Request5": {
+    "Chapter 5 - HTTP Request": {
       "main": [
         [
           {
@@ -2272,7 +2294,7 @@
         ]
       ]
     },
-    "HTTP Request6": {
+    "Chapter 6 - HTTP Request": {
       "main": [
         [
           {
@@ -2283,7 +2305,7 @@
         ]
       ]
     },
-    "HTTP Request7": {
+    "Chapter 7 - HTTP Request": {
       "main": [
         [
           {
@@ -2294,48 +2316,48 @@
         ]
       ]
     },
-    "No Operation, do nothing": {
+    "Download Mock Chapter WAVs": {
       "main": [
         [
           {
-            "node": "HTTP Request7",
+            "node": "Chapter 7 - HTTP Request",
             "type": "main",
             "index": 0
           },
           {
-            "node": "HTTP Request6",
+            "node": "Chapter 6 - HTTP Request",
             "type": "main",
             "index": 0
           },
           {
-            "node": "HTTP Request5",
+            "node": "Chapter 5 - HTTP Request",
             "type": "main",
             "index": 0
           },
           {
-            "node": "HTTP Request4",
+            "node": "Chapter 4 - HTTP Request",
             "type": "main",
             "index": 0
           },
           {
-            "node": "HTTP Request3",
+            "node": "Chapter 3 - HTTP Request",
             "type": "main",
             "index": 0
           },
           {
-            "node": "HTTP Request2",
+            "node": "Chapter 2 - HTTP Request",
             "type": "main",
             "index": 0
           },
           {
-            "node": "HTTP Request8",
+            "node": "Chapter 1 - HTTP Request",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "HTTP Request8": {
+    "Chapter 1 - HTTP Request": {
       "main": [
         [
           {
@@ -2361,14 +2383,14 @@
       "main": [
         [
           {
-            "node": "No Operation, do nothing",
+            "node": "Download Mock Chapter WAVs",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Split Out",
+            "node": "Split Out TTS",
             "type": "main",
             "index": 0
           }
@@ -2379,7 +2401,7 @@
       "main": [
         [
           {
-            "node": "Merge2",
+            "node": "Merge Transcript and WAVs - Merge",
             "type": "main",
             "index": 1
           }
@@ -2419,7 +2441,7 @@
       "main": [
         [
           {
-            "node": "Select Podcast Transcript Writer Agent Output - Limit",
+            "node": "Podcast Transcript Writer Agent Output",
             "type": "main",
             "index": 0
           }
@@ -2430,7 +2452,7 @@
       "main": [
         [
           {
-            "node": "Google News World RSS Read1",
+            "node": "Verify Spreaker Credentials",
             "type": "main",
             "index": 0
           }
@@ -2448,7 +2470,7 @@
         ]
       ]
     },
-    "Split Out": {
+    "Split Out TTS": {
       "main": [
         [
           {
@@ -2459,11 +2481,11 @@
         ]
       ]
     },
-    "Split Out1": {
+    "Split Out Transcripts": {
       "main": [
         [
           {
-            "node": "Merge2",
+            "node": "Merge Transcript and WAVs - Merge",
             "type": "main",
             "index": 0
           }
@@ -2485,7 +2507,7 @@
       "main": [
         [
           {
-            "node": "Include chapters in description- HTTP Request3",
+            "node": "Include chapters in description",
             "type": "main",
             "index": 0
           }
@@ -2503,7 +2525,7 @@
         ]
       ]
     },
-    "Aggregate1": {
+    "Aggregate Articles": {
       "main": [
         [
           {
@@ -2538,20 +2560,20 @@
     "instanceId": "92b8421711ae8df40c3c3fa637d9f083aca1b2eda6d0c220afb5579133714d99"
   },
   "pinData": {},
-  "versionId": "89fe7db7-a1b1-4d40-bb53-5b0c8921c540",
+  "versionId": "c8a9eebc-0af0-44eb-b275-69988047fe56",
   "triggerCount": 1,
   "tags": [],
   "shared": [
     {
-      "createdAt": "2025-11-16T11:45:12.240Z",
-      "updatedAt": "2025-11-16T11:45:12.240Z",
+      "createdAt": "2025-12-10T08:22:18.047Z",
+      "updatedAt": "2025-12-10T08:22:18.047Z",
       "role": "workflow:owner",
       "workflowId": "ugdd0FSoSEirA4DJ",
-      "projectId": "Q9bG6WqJwNe2kwVK",
+      "projectId": "pMqklDBYtmB7B5vf",
       "project": {
-        "createdAt": "2025-11-16T11:45:06.401Z",
-        "updatedAt": "2025-11-16T11:45:09.751Z",
-        "id": "Q9bG6WqJwNe2kwVK",
+        "createdAt": "2025-12-10T08:22:12.546Z",
+        "updatedAt": "2025-12-10T08:22:15.623Z",
+        "id": "pMqklDBYtmB7B5vf",
         "name": "Asjad Syed <syedasjadsyed@gmail.com>",
         "type": "personal",
         "icon": null,
