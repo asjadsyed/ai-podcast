@@ -137,8 +137,62 @@ ensure_gemini_api_credentials() {
     fi
 }
 
+ensure_spreaker_oauth2_credentials() {
+    if [ -z "${SPREAKER_CLIENT_ID:-}" ] || [ -z "${SPREAKER_CLIENT_SECRET:-}" ]; then
+        echo "SPREAKER_CLIENT_ID or SPREAKER_CLIENT_SECRET not set; skipping Spreaker OAuth2 credential creation" >&2
+        return 0
+    fi
+
+    EXISTING_ACCOUNT_CREDENTIALS_RESPONSE=$(
+        curl -fsS "http://n8n:5678/rest/credentials" \
+            -c "$COOKIE_JAR" \
+            -b "$COOKIE_JAR"
+    )
+
+    SPREAKER_OAUTH2_CREDENTIALS_ID=$(
+        echo "$EXISTING_ACCOUNT_CREDENTIALS_RESPONSE" \
+            | jq -r '.data[]?
+                | select(.type == "oAuth2Api" and .name == "Spreaker OAuth2")
+                | .id' \
+            | head -n 1
+    )
+
+    if [ -z "$SPREAKER_OAUTH2_CREDENTIALS_ID" ] || [ "$SPREAKER_OAUTH2_CREDENTIALS_ID" = "null" ]; then
+        SPREAKER_OAUTH2_CREDENTIALS_PAYLOAD=$(
+            jq -n \
+              --arg clientId "$SPREAKER_CLIENT_ID" \
+              --arg clientSecret "$SPREAKER_CLIENT_SECRET" \
+              '{
+                  "name": "Spreaker OAuth2",
+                  "type": "oAuth2Api",
+                  "data": {
+                      "grantType": "authorizationCode",
+                      "authUrl": "https://www.spreaker.com/oauth2/authorize",
+                      "accessTokenUrl": "https://api.spreaker.com/oauth2/token",
+                      "clientId": $clientId,
+                      "clientSecret": $clientSecret,
+                      "scope": "basic",
+                      "authQueryParameters": "access_type=offline",
+                      "authentication": "header",
+                      "ignoreSSLIssues": false
+                  }
+              }'
+        )
+
+        SPREAKER_OAUTH2_CREDENTIALS_RESPONSE=$(
+            curl -fsS "http://n8n:5678/rest/credentials" \
+              -c "$COOKIE_JAR" \
+              -b "$COOKIE_JAR" \
+              -X POST \
+              -H 'Content-Type: application/json' \
+              --data-raw "$SPREAKER_OAUTH2_CREDENTIALS_PAYLOAD"
+        )
+    fi
+}
+
 ensure_ollama_account_credentials
 ensure_gemini_api_credentials
+ensure_spreaker_oauth2_credentials
 
 n8n import:workflow --input /opt/n8n/workflows/ --separate
 
