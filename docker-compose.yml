@@ -60,6 +60,7 @@ services:
     restart: "no"
 
   ollama:
+    profiles: ["ollama"]
     image: ollama/ollama
     ports:
       - "127.0.0.1:11434:11434"
