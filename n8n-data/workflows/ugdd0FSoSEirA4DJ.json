@@ -1129,6 +1129,10 @@
             {
               "name": "ai_generated",
               "value": "true"
+            },
+            {
+              "name": "autoshares",
+              "value": "TWITTER"
             }
           ]
         },
@@ -2534,7 +2538,7 @@
     "instanceId": "92b8421711ae8df40c3c3fa637d9f083aca1b2eda6d0c220afb5579133714d99"
   },
   "pinData": {},
-  "versionId": "fa417296-3ab0-4106-a637-d0bc3a150e01",
+  "versionId": "89fe7db7-a1b1-4d40-bb53-5b0c8921c540",
   "triggerCount": 1,
   "tags": [],
   "shared": [
