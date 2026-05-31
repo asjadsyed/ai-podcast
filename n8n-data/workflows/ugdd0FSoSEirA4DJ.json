@@ -1,6 +1,6 @@
 {
   "createdAt": "2025-11-08T02:03:14.532Z",
-  "updatedAt": "2025-12-13T15:04:54.191Z",
+  "updatedAt": "2026-05-31T09:26:58.476Z",
   "id": "ugdd0FSoSEirA4DJ",
   "name": "World News",
   "active": true,
@@ -2546,6 +2546,17 @@
           }
         ]
       ]
+    },
+    "Verify Spreaker Credentials": {
+      "main": [
+        [
+          {
+            "node": "Google News World - RSS Read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "settings": {
@@ -2560,19 +2571,19 @@
     "instanceId": "92b8421711ae8df40c3c3fa637d9f083aca1b2eda6d0c220afb5579133714d99"
   },
   "pinData": {},
-  "versionId": "c8a9eebc-0af0-44eb-b275-69988047fe56",
+  "versionId": "ddd5a530-1583-42c2-80db-1f73b28503fc",
   "triggerCount": 1,
   "tags": [],
   "shared": [
     {
-      "createdAt": "2025-12-10T08:22:18.047Z",
-      "updatedAt": "2025-12-10T08:22:18.047Z",
+      "createdAt": "2026-05-31T09:26:48.248Z",
+      "updatedAt": "2026-05-31T09:26:48.248Z",
       "role": "workflow:owner",
       "workflowId": "ugdd0FSoSEirA4DJ",
       "projectId": "pMqklDBYtmB7B5vf",
       "project": {
-        "createdAt": "2025-12-10T08:22:12.546Z",
-        "updatedAt": "2025-12-10T08:22:15.623Z",
+        "createdAt": "2026-05-31T09:26:16.660Z",
+        "updatedAt": "2026-05-31T09:26:41.728Z",
         "id": "pMqklDBYtmB7B5vf",
         "name": "Asjad Syed <syedasjadsyed@gmail.com>",
         "type": "personal",
