@@ -1,6 +1,6 @@
 {
   "createdAt": "2025-11-08T02:03:14.532Z",
-  "updatedAt": "2026-05-31T16:52:22.276Z",
+  "updatedAt": "2026-09-19T19:59:56.721Z",
   "id": "ugdd0FSoSEirA4DJ",
   "name": "World News",
   "active": true,
@@ -1162,7 +1162,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2272,
+        2496,
         -16
       ],
       "id": "fb3c7b63-5a05-4f54-bd5d-de8ee8662ca6",
@@ -1499,6 +1499,12 @@
               "name": "MOCK_LLMS",
               "value": false,
               "type": "boolean"
+            },
+            {
+              "id": "caf45978-0c78-457a-892d-94d71eb002e1",
+              "name": "MOCK_SPREAKER",
+              "value": false,
+              "type": "boolean"
             }
           ]
         },
@@ -1592,7 +1598,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2496,
+        2720,
         -16
       ],
       "id": "5a916826-f31b-481e-a169-2293d7bc39fd",
@@ -1619,7 +1625,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2720,
+        2944,
         -16
       ],
       "id": "d9f0f06a-c4f9-4ce7-93fd-436b7f2f3eac",
@@ -1687,6 +1693,40 @@
           "name": "Google Gemini(PaLM) Api account"
         }
       }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3f923782-43f8-44dc-984b-fbb664f4e19e",
+              "leftValue": "={{ $('Config').item.json.MOCK_SPREAKER }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2272,
+        -16
+      ],
+      "id": "ff3319b6-6427-416e-b9f7-5d09b1ea21a6",
+      "name": "Mock Spreaker"
     }
   ],
   "connections": {
@@ -2220,7 +2260,7 @@
       "main": [
         [
           {
-            "node": "Publish to Spreaker",
+            "node": "Mock Spreaker",
             "type": "main",
             "index": 0
           }
@@ -2556,6 +2596,18 @@
           }
         ]
       ]
+    },
+    "Mock Spreaker": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Publish to Spreaker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "settings": {
@@ -2570,7 +2622,7 @@
     "instanceId": "92b8421711ae8df40c3c3fa637d9f083aca1b2eda6d0c220afb5579133714d99"
   },
   "pinData": {},
-  "versionId": "7b488a2b-0439-417f-b3e0-91f34c4b5bf5",
+  "versionId": "357c2306-0781-417a-b42b-9dadb8536523",
   "triggerCount": 1,
   "tags": [],
   "shared": [
