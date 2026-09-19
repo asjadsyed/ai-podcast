@@ -11,6 +11,8 @@ x-n8n-common: &n8n-common
     - .env
   volumes:
     - n8n_storage:/home/node/.n8n
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
 
 x-n8n-common-build: &n8n-common-build
   context: .

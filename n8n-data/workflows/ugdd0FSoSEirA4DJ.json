@@ -181,8 +181,7 @@
     },
     {
       "parameters": {
-        "method": "POST",
-        "url": "http://adk:8000/run",
+        "url": "http://host.docker.internal:8080/transcript.json",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -1192,7 +1191,7 @@
     },
     {
       "parameters": {
-        "url": "http://192.168.1.51:8080/chapter2.wav",
+        "url": "http://host.docker.internal:8080/chapter2.wav",
         "options": {
           "response": {
             "response": {
@@ -1213,7 +1212,7 @@
     },
     {
       "parameters": {
-        "url": "http://192.168.1.51:8080/chapter3.wav",
+        "url": "http://host.docker.internal:8080/chapter3.wav",
         "options": {
           "response": {
             "response": {
@@ -1234,7 +1233,7 @@
     },
     {
       "parameters": {
-        "url": "http://192.168.1.51:8080/chapter4.wav",
+        "url": "http://host.docker.internal:8080/chapter4.wav",
         "options": {
           "response": {
             "response": {
@@ -1255,7 +1254,7 @@
     },
     {
       "parameters": {
-        "url": "http://192.168.1.51:8080/chapter5.wav",
+        "url": "http://host.docker.internal:8080/chapter5.wav",
         "options": {
           "response": {
             "response": {
@@ -1276,7 +1275,7 @@
     },
     {
       "parameters": {
-        "url": "http://192.168.1.51:8080/chapter6.wav",
+        "url": "http://host.docker.internal:8080/chapter6.wav",
         "options": {
           "response": {
             "response": {
@@ -1297,7 +1296,7 @@
     },
     {
       "parameters": {
-        "url": "http://192.168.1.51:8080/chapter7.wav",
+        "url": "http://host.docker.internal:8080/chapter7.wav",
         "options": {
           "response": {
             "response": {
@@ -1329,7 +1328,7 @@
     },
     {
       "parameters": {
-        "url": "http://192.168.1.51:8080/chapter1.wav",
+        "url": "http://host.docker.internal:8080/chapter1.wav",
         "options": {
           "response": {
             "response": {
