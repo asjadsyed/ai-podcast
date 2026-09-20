@@ -1,6 +1,6 @@
 {
   "createdAt": "2025-11-08T02:03:14.532Z",
-  "updatedAt": "2026-09-19T19:59:56.721Z",
+  "updatedAt": "2026-09-20T12:15:15.316Z",
   "id": "ugdd0FSoSEirA4DJ",
   "name": "World News",
   "active": true,
@@ -363,7 +363,8 @@
         "rule": {
           "interval": [
             {
-              "triggerAtHour": 7
+              "triggerAtHour": 6,
+              "triggerAtMinute": 20
             }
           ]
         }
@@ -2622,7 +2623,7 @@
     "instanceId": "92b8421711ae8df40c3c3fa637d9f083aca1b2eda6d0c220afb5579133714d99"
   },
   "pinData": {},
-  "versionId": "357c2306-0781-417a-b42b-9dadb8536523",
+  "versionId": "3795a81b-aea7-445e-871c-3d8ac2159f99",
   "triggerCount": 1,
   "tags": [],
   "shared": [
