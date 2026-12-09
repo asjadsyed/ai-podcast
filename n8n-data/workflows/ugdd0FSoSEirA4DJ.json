@@ -1373,7 +1373,7 @@
           "conditions": [
             {
               "id": "0a0e2f75-d276-4357-94ac-a4a42319f5ff",
-              "leftValue": "={{ $('Config').item.json.MOCK_LLMS }}",
+              "leftValue": "={{ $('Config').item.json.MOCK_TTS_LLM }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
@@ -1418,7 +1418,7 @@
           "conditions": [
             {
               "id": "0a0e2f75-d276-4357-94ac-a4a42319f5ff",
-              "leftValue": "={{ $('Config').item.json.MOCK_LLMS }}",
+              "leftValue": "={{ $('Config').item.json.MOCK_TRANSCRIPT_LLM }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
@@ -1496,8 +1496,14 @@
               "type": "string"
             },
             {
+              "id": "0e30a595-e35d-4282-9a7f-4a1d3436341d",
+              "name": "MOCK_TRANSCRIPT_LLM",
+              "value": false,
+              "type": "boolean"
+            },
+            {
               "id": "940cedc0-a947-41c7-9d41-3af1062faf0f",
-              "name": "MOCK_LLMS",
+              "name": "MOCK_TTS_LLM",
               "value": false,
               "type": "boolean"
             },
