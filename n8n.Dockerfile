@@ -1,4 +1,4 @@
-FROM docker.n8n.io/n8nio/n8n:1.113.3 AS base
+FROM n8nio/n8n:1.113.3 AS base
 
 FROM base AS n8n
 
