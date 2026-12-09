@@ -1,6 +1,6 @@
 {
   "createdAt": "2025-11-08T02:03:14.532Z",
-  "updatedAt": "2026-09-20T13:10:19.178Z",
+  "updatedAt": "2026-12-09T21:10:18.872Z",
   "id": "ugdd0FSoSEirA4DJ",
   "name": "World News",
   "active": true,
@@ -318,12 +318,31 @@
           },
           "conditions": [
             {
-              "id": "0fbd4554-3d2f-4a16-b26b-a96d5165384a",
-              "leftValue": "={{ $json.candidates[0].content.parts[0].inlineData.mimeType }}",
-              "rightValue": "audio/L16;codec=pcm;rate=24000",
+              "id": "3fcad250-7043-4798-a8a2-90060789161a",
+              "leftValue": "={{ $json.candidates[0].content.parts[0].inlineData.data }}",
+              "rightValue": "",
               "operator": {
                 "type": "string",
-                "operation": "equals"
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "0fbd4554-3d2f-4a16-b26b-a96d5165384a",
+              "leftValue": "={{ $json.candidates[0].content.parts[0].inlineData.mimeType.toLowerCase() }}",
+              "rightValue": "audio/l16",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "b412bfb7-f97a-417c-be8f-00f74ada9276",
+              "leftValue": "={{ $json.candidates[0].content.parts[0].inlineData.mimeType }}",
+              "rightValue": "24000",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
               }
             }
           ],
@@ -338,7 +357,8 @@
         976
       ],
       "id": "c6551c7c-b7e1-4ad0-b13b-90577f1cb350",
-      "name": "Expect audio/L16;codec=pcm;rate=24000 - If"
+      "name": "Expect audio/L16;codec=pcm;rate=24000 - If",
+      "notes": "\"audio/L16;codec=pcm;rate=24000\" (gemini-2.5-flash-preview-tts)\n\"audio/l16; rate=24000; channels=1\" (gemini-3.8-flash-tts)\n"
     },
     {
       "parameters": {
@@ -1529,7 +1549,7 @@
     {
       "parameters": {
         "language": "python",
-        "pythonCode": "# _input.first().json.dialogues\n# dialogues_json = \"\\n\".join(item.json.dialogues for item in _input.all())\nimport json\nres = []\n\nfor item in _input.all():\n  \n  segment_title = item.json.segment.segment_title\n  \n  dialogues_json = \"\\n\".join(item.json.dialogues)\n  # print(dialogues_json)\n  transcript_prompt = \"Please read aloud the following in a daily morning news style:\\n\" + dialogues_json\n  transcript_prompt_json = json.dumps(transcript_prompt)\n  \n  # res.append({\"transcript_prompt\": transcript_prompt, \"transcript_prompt_json\": transcript_prompt_json})\n  segment_json = \"\\n\".join(item.json.segment.segment_dialogues)\n  segment_transcript = \"Please read aloud the following in a daily morning news style:\\n\" + segment_json\n  segment_transcript_json = json.dumps(segment_transcript)\n  res.append({\n    \"transcript_prompt\": segment_transcript,\n    \"transcript_prompt_json\": segment_transcript_json,\n    \"segment_title\": segment_title,\n  })\n\n\nreturn res"
+        "pythonCode": "# _input.first().json.dialogues\n# dialogues_json = \"\\n\".join(item.json.dialogues for item in _input.all())\nimport json\n\nSTYLE_BY_SPEAKER = {\n    \"Samuel Reid\": (\n        \"Calm, clear, measured public-radio news host. \"\n        \"Natural conversational delivery, warm and authoritative, \"\n        \"with precise diction and a steady pace.\"\n    ),\n\n    \"Clara Ward\": (\n        \"Calm, knowledgeable public-radio news analyst. \"\n        \"Natural conversational delivery, thoughtful and assured, \"\n        \"with precise diction and a steady pace.\"\n    )\n}\n\nres = []\n\nfor item in _input.all():\n\n    segment = item.json.segment\n\n    parts = []\n\n    for dialogue in segment[\"segment_dialogues\"]:\n\n        # Separate speaker name from spoken dialogue.\n        speaker, separator, spoken_text = dialogue.partition(\": \")\n\n        if not separator:\n            raise ValueError(\n                f\"Could not identify speaker in dialogue: {dialogue}\"\n            )\n\n        speaker = speaker.strip()\n        spoken_text = spoken_text.strip()\n\n        if speaker not in STYLE_BY_SPEAKER:\n            raise ValueError(\n                f\"Unexpected speaker: {speaker}\"\n            )\n\n        if not spoken_text:\n            continue\n\n        parts.append({\n            \"text\": spoken_text,\n\n            \"speechMetadata\": {\n                \"speaker\": speaker,\n                \"style\": STYLE_BY_SPEAKER[speaker]\n            }\n        })\n\n    if not parts:\n        raise ValueError(\n            f\"No dialogue found for segment: {segment['segment_title']}\"\n        )\n\n    res.append({\n        \"tts_parts\": parts,\n        \"segment_title\": segment[\"segment_title\"]\n    })\n\nreturn res\n"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -1675,12 +1695,12 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent",
         "authentication": "predefinedCredentialType",
         "nodeCredentialType": "googlePalmApi",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"contents\": [{\n    \"parts\":[{\n      \"text\": {{ $json.transcript_prompt_json }}\n    }]\n  }],\n  \"generationConfig\": {\n    \"responseModalities\": [\"AUDIO\"],\n    \"speechConfig\": {\n      \"multiSpeakerVoiceConfig\": {\n        \"speakerVoiceConfigs\": [{\n            \"speaker\": \"Samuel Reid\",\n            \"voiceConfig\": {\n              \"prebuiltVoiceConfig\": {\n                \"voiceName\": \"Algenib\"\n              }\n            }\n          }, {\n            \"speaker\": \"Clara Ward\",\n            \"voiceConfig\": {\n              \"prebuiltVoiceConfig\": {\n                \"voiceName\": \"Erinome\"\n              }\n            }\n          }]\n      }\n    }\n  },\n  \"model\": \"gemini-2.5-flash-preview-tts\"\n}",
+        "jsonBody": "={{\n  JSON.stringify({\n    contents: [\n      {\n        role: \"user\",\n        parts: $json.tts_parts\n      }\n    ],\n    generationConfig: {\n      responseModalities: [\"AUDIO\"],\n      responseFormat: {\n        audio: {\n          mimeType: \"AUDIO_L16\",\n          sampleRate: 24000\n        }\n      },\n      speechConfig: {\n        multiSpeakerVoiceConfig: {\n          speakerVoiceConfigs: [\n            {\n              speaker: \"Samuel Reid\",\n              voiceConfig: {\n                voice: \"Algenib\"\n              }\n            },\n            {\n              speaker: \"Clara Ward\",\n              voiceConfig: {\n                voice: \"Erinome\"\n              }\n            }\n          ]\n        }\n      }\n    }\n  })\n}}",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
@@ -2634,14 +2654,14 @@
   "tags": [],
   "shared": [
     {
-      "createdAt": "2026-05-31T09:45:48.214Z",
-      "updatedAt": "2026-05-31T09:45:48.214Z",
+      "createdAt": "2025-12-10T08:22:18.047Z",
+      "updatedAt": "2025-12-10T08:22:18.047Z",
       "role": "workflow:owner",
       "workflowId": "ugdd0FSoSEirA4DJ",
       "projectId": "pMqklDBYtmB7B5vf",
       "project": {
-        "createdAt": "2026-05-31T09:45:12.182Z",
-        "updatedAt": "2026-05-31T09:45:36.462Z",
+        "createdAt": "2025-12-10T08:22:12.546Z",
+        "updatedAt": "2025-12-10T08:22:15.623Z",
         "id": "pMqklDBYtmB7B5vf",
         "name": "Asjad Syed <syedasjadsyed@gmail.com>",
         "type": "personal",
