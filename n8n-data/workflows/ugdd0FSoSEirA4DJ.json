@@ -1,6 +1,6 @@
 {
   "createdAt": "2025-11-08T02:03:14.532Z",
-  "updatedAt": "2026-12-09T21:10:18.872Z",
+  "updatedAt": "2026-12-10T00:52:36.738Z",
   "id": "ugdd0FSoSEirA4DJ",
   "name": "World News",
   "active": true,
@@ -296,87 +296,22 @@
     },
     {
       "parameters": {
-        "errorMessage": "Expected audio to be: \"audio/L16;codec=pcm;rate=24000\""
-      },
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
-      "position": [
-        1376,
-        1216
-      ],
-      "id": "17b1eb8e-4244-4499-9ff4-c58f42fa8af5",
-      "name": "Expect audio/L16;codec=pcm;rate=24000 - Stop and Error"
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict",
-            "version": 2
-          },
-          "conditions": [
-            {
-              "id": "3fcad250-7043-4798-a8a2-90060789161a",
-              "leftValue": "={{ $json.candidates[0].content.parts[0].inlineData.data }}",
-              "rightValue": "",
-              "operator": {
-                "type": "string",
-                "operation": "notEmpty",
-                "singleValue": true
-              }
-            },
-            {
-              "id": "0fbd4554-3d2f-4a16-b26b-a96d5165384a",
-              "leftValue": "={{ $json.candidates[0].content.parts[0].inlineData.mimeType.toLowerCase() }}",
-              "rightValue": "audio/l16",
-              "operator": {
-                "type": "string",
-                "operation": "contains"
-              }
-            },
-            {
-              "id": "b412bfb7-f97a-417c-be8f-00f74ada9276",
-              "leftValue": "={{ $json.candidates[0].content.parts[0].inlineData.mimeType }}",
-              "rightValue": "24000",
-              "operator": {
-                "type": "string",
-                "operation": "contains"
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "options": {}
-      },
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        1152,
-        976
-      ],
-      "id": "c6551c7c-b7e1-4ad0-b13b-90577f1cb350",
-      "name": "Expect audio/L16;codec=pcm;rate=24000 - If",
-      "notes": "\"audio/L16;codec=pcm;rate=24000\" (gemini-2.5-flash-preview-tts)\n\"audio/l16; rate=24000; channels=1\" (gemini-3.8-flash-tts)\n"
-    },
-    {
-      "parameters": {
         "operation": "toBinary",
         "sourceProperty": "candidates[0].content.parts[0].inlineData.data",
-        "binaryPropertyName": "out.pcm",
+        "binaryPropertyName": "chapter",
         "options": {
-          "mimeType": ""
+          "fileName": "chapter.wav",
+          "mimeType": "={{ $json.candidates[0].content.parts[0].inlineData.mimeType }}"
         }
       },
       "type": "n8n-nodes-base.convertToFile",
       "typeVersion": 1.1,
       "position": [
-        -4448,
-        1440
+        1376,
+        1072
       ],
       "id": "ccc1ce85-5c32-4dcd-85b0-c93c0c892cb6",
-      "name": "PCM - Convert to File"
+      "name": "WAV - Convert to File"
     },
     {
       "parameters": {
@@ -406,8 +341,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1376,
-        1024
+        -4448,
+        1888
       ],
       "id": "d89f7e68-6555-4405-ab1d-c21466cc41b4",
       "name": "PCM to WAV - Code in Python",
@@ -1066,7 +1001,7 @@
       "typeVersion": 1.1,
       "position": [
         928,
-        976
+        1088
       ],
       "id": "34b17b28-6815-493a-8fb1-88b796bd1689",
       "name": "Wait",
@@ -1700,14 +1635,14 @@
         "nodeCredentialType": "googlePalmApi",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{\n  JSON.stringify({\n    contents: [\n      {\n        role: \"user\",\n        parts: $json.tts_parts\n      }\n    ],\n    generationConfig: {\n      responseModalities: [\"AUDIO\"],\n      responseFormat: {\n        audio: {\n          mimeType: \"AUDIO_L16\",\n          sampleRate: 24000\n        }\n      },\n      speechConfig: {\n        multiSpeakerVoiceConfig: {\n          speakerVoiceConfigs: [\n            {\n              speaker: \"Samuel Reid\",\n              voiceConfig: {\n                voice: \"Algenib\"\n              }\n            },\n            {\n              speaker: \"Clara Ward\",\n              voiceConfig: {\n                voice: \"Erinome\"\n              }\n            }\n          ]\n        }\n      }\n    }\n  })\n}}",
+        "jsonBody": "={{\n  JSON.stringify({\n    contents: [\n      {\n        role: \"user\",\n        parts: $json.tts_parts\n      }\n    ],\n    generationConfig: {\n      responseModalities: [\"AUDIO\"],\n      responseFormat: {\n        audio: {\n          mimeType: \"AUDIO_WAV\",\n          sampleRate: 24000\n        }\n      },\n      speechConfig: {\n        multiSpeakerVoiceConfig: {\n          speakerVoiceConfigs: [\n            {\n              speaker: \"Samuel Reid\",\n              voiceConfig: {\n                voice: \"Algenib\"\n              }\n            },\n            {\n              speaker: \"Clara Ward\",\n              voiceConfig: {\n                voice: \"Erinome\"\n              }\n            }\n          ]\n        }\n      }\n    }\n  })\n}}",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
         704,
-        976
+        1088
       ],
       "id": "a2b5c560-efd7-4589-8718-36166bfe091f",
       "name": "TTS LLM - HTTP Request",
@@ -1754,6 +1689,62 @@
       ],
       "id": "ff3319b6-6427-416e-b9f7-5d09b1ea21a6",
       "name": "Mock Spreaker"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3fcad250-7043-4798-a8a2-90060789161a",
+              "leftValue": "={{ $json.candidates[0].content.parts[0].inlineData.data }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "0fbd4554-3d2f-4a16-b26b-a96d5165384a",
+              "leftValue": "={{ $json.candidates[0].content.parts[0].inlineData.mimeType.toLowerCase() }}",
+              "rightValue": "audio/wav",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1152,
+        1088
+      ],
+      "id": "c6551c7c-b7e1-4ad0-b13b-90577f1cb350",
+      "name": "Expect audio/wav - If"
+    },
+    {
+      "parameters": {
+        "errorMessage": "Expected audio to be: \"audio/wav\""
+      },
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1376,
+        1296
+      ],
+      "id": "17b1eb8e-4244-4499-9ff4-c58f42fa8af5",
+      "name": "Expect audio/wav - Stop and Error"
     }
   ],
   "connections": {
@@ -1878,24 +1869,6 @@
         ]
       ]
     },
-    "Expect audio/L16;codec=pcm;rate=24000 - If": {
-      "main": [
-        [
-          {
-            "node": "PCM to WAV - Code in Python",
-            "type": "main",
-            "index": 0
-          }
-        ],
-        [
-          {
-            "node": "Expect audio/L16;codec=pcm;rate=24000 - Stop and Error",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Schedule Trigger": {
       "main": [
         [
@@ -1909,13 +1882,7 @@
     },
     "PCM to WAV - Code in Python": {
       "main": [
-        [
-          {
-            "node": "Loop Over Items",
-            "type": "main",
-            "index": 0
-          }
-        ]
+        []
       ]
     },
     "Extract data from JSON - Code in Python": {
@@ -2225,7 +2192,7 @@
       "main": [
         [
           {
-            "node": "Expect audio/L16;codec=pcm;rate=24000 - If",
+            "node": "Expect audio/wav - If",
             "type": "main",
             "index": 0
           }
@@ -2630,6 +2597,35 @@
         [
           {
             "node": "Publish to Spreaker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Expect audio/wav - If": {
+      "main": [
+        [
+          {
+            "node": "WAV - Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Expect audio/wav - Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WAV - Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
             "type": "main",
             "index": 0
           }
