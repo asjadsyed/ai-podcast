@@ -1,6 +1,6 @@
 {
   "createdAt": "2025-11-08T02:03:14.532Z",
-  "updatedAt": "2026-12-10T00:52:36.738Z",
+  "updatedAt": "2026-12-10T02:10:38.779Z",
   "id": "ugdd0FSoSEirA4DJ",
   "name": "World News",
   "active": true,
@@ -1000,8 +1000,8 @@
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        928,
-        1088
+        1152,
+        1072
       ],
       "id": "34b17b28-6815-493a-8fb1-88b796bd1689",
       "name": "Wait",
@@ -1727,7 +1727,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1152,
+        928,
         1088
       ],
       "id": "c6551c7c-b7e1-4ad0-b13b-90577f1cb350",
@@ -1740,7 +1740,7 @@
       "type": "n8n-nodes-base.stopAndError",
       "typeVersion": 1,
       "position": [
-        1376,
+        1152,
         1296
       ],
       "id": "17b1eb8e-4244-4499-9ff4-c58f42fa8af5",
@@ -2192,7 +2192,7 @@
       "main": [
         [
           {
-            "node": "Expect audio/wav - If",
+            "node": "WAV - Convert to File",
             "type": "main",
             "index": 0
           }
@@ -2573,7 +2573,7 @@
       "main": [
         [
           {
-            "node": "Wait",
+            "node": "Expect audio/wav - If",
             "type": "main",
             "index": 0
           }
@@ -2607,7 +2607,7 @@
       "main": [
         [
           {
-            "node": "WAV - Convert to File",
+            "node": "Wait",
             "type": "main",
             "index": 0
           }
