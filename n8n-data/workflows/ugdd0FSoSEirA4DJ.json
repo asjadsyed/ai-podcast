@@ -1,6 +1,6 @@
 {
   "createdAt": "2025-11-08T02:03:14.532Z",
-  "updatedAt": "2026-12-10T02:10:38.779Z",
+  "updatedAt": "2026-12-10T05:57:25.930Z",
   "id": "ugdd0FSoSEirA4DJ",
   "name": "World News",
   "active": true,
@@ -1421,7 +1421,9 @@
       ],
       "id": "576c46c7-7687-40c8-b28a-bd8f053f5245",
       "name": "Create Podcast Transcript - HTTP Request2",
-      "retryOnFail": true
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 5000
     },
     {
       "parameters": {},
