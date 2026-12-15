@@ -1,6 +1,6 @@
 {
   "createdAt": "2025-11-08T02:03:14.532Z",
-  "updatedAt": "2026-12-10T05:57:25.930Z",
+  "updatedAt": "2026-12-15T22:39:26.411Z",
   "id": "ugdd0FSoSEirA4DJ",
   "name": "World News",
   "active": true,
@@ -51,7 +51,10 @@
         160
       ],
       "id": "3060505c-b0c3-42c4-8d24-a470067a25ca",
-      "name": "Google News World - RSS Read"
+      "name": "Google News World - RSS Read",
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 5000
     },
     {
       "parameters": {
