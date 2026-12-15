@@ -53,6 +53,7 @@ services:
       start_period: 60s
 
   n8n-init:
+    profiles: ["init"]
     <<: *n8n-common
     build:
       <<: *n8n-common-build
