@@ -12,6 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+# Modified by Early Edition Report.
+
 from google.adk.agents import Agent
 
 from podcast_transcript_agent.models.podcast_plan import PodcastEpisodePlan

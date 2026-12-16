@@ -12,6 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+# Modified by Early Edition Report.
+
 TOPIC_EXTRACTION_PROMPT = """
 You are an expert research analyst. Your task is to analyze the provided
 text and perform a detailed extraction of its key components for a podcast

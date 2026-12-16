@@ -1,3 +1,5 @@
+<!-- Modified by Early Edition Report. -->
+
 # Podcast Transcript Agent
 
 **The Podcast Transcript Agent is a powerful tool that automates the creation of podcast transcripts from any PDF, Markdown, or Text document.** By leveraging a series of specialized AI agents, it can take a source document and generate a complete, conversational podcast transcript.

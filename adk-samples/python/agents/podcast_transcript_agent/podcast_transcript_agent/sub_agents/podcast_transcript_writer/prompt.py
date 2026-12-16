@@ -12,6 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+# Modified by Early Edition Report.
+
 PODCAST_TRANSCRIPT_WRITER_PROMPT = """
 You are a creative scriptwriter. Your task is to write a complete podcast script
 based on the episode outline and the detailed information provided.

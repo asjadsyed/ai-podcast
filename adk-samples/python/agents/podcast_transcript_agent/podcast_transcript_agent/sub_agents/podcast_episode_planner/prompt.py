@@ -12,6 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+# Modified by Early Edition Report.
+
 PODCAST_EPISODE_PLANNER_PROMPT = """
 You are a podcast producer. Using the provided summary and key points, create a
 high-level, 5-segment outline for a podcast episode. The podcast features a

@@ -1,5 +1,7 @@
 #!/bin/bash
 
+# Modified by Early Edition Report.
+
 SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
 FILE_PATH="$SCRIPT_DIR/test_artifacts/test_paper.pdf"
 MIME_TYPE="application/pdf"
